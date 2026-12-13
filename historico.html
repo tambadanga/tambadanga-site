@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Histórico de Preços — Tambadanga Promos</title>
+<meta name="description" content="Veja por quanto cada produto já foi postado no canal Tambadanga Promos e confira os cupons já divulgados." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0d0716; --bg2:#150b26; --card:#1b1030; --card2:#221440;
+    --line:rgba(168,120,255,.22); --line-soft:rgba(168,120,255,.12);
+    --ink:#f4efff; --muted:#b9a8d9; --faint:#8d7bb3;
+    --purple:#a855f7; --purple2:#7c3aed; --orange:#ff7a1a; --orange2:#ffb020;
+    --green:#2ee06f; --green-dim:rgba(46,224,111,.12);
+    --red:#ff4d5e;
+    --amazon:#ff9900; --shopee:#ee4d2d; --ml:#ffe600;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(255,122,26,.20), transparent 60%),
+      radial-gradient(1000px 620px at -10% -80px, rgba(124,58,237,.38), transparent 62%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 420px);
+    background-color:var(--bg);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px}
+  button{font-family:inherit;cursor:pointer}
+  a{color:inherit}
+
+  /* ---------- header ---------- */
+  header{padding:34px 0 8px;text-align:left}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{
+    flex:0 0 auto;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--purple2),#4c1d95 55%,#2a0a4a);
+    border:1px solid rgba(216,180,254,.45);
+    box-shadow:0 0 24px rgba(168,85,247,.45), inset 0 0 18px rgba(255,122,26,.25);
+  }
+  .logo svg{width:38px;height:38px}
+  h1{margin:0;font-size:clamp(24px,5.4vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.08}
+  h1 .grad{background:linear-gradient(92deg,#d8b4fe,var(--purple) 45%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .subtitle{margin:12px 0 0;color:var(--muted);font-size:15.5px;line-height:1.55;max-width:640px}
+  .subtitle strong{color:var(--ink)}
+  .channels{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .chan{
+    display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 18px;border-radius:999px;
+    font-weight:800;font-size:14.5px;text-decoration:none;border:1px solid transparent;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .chan svg{width:19px;height:19px;flex:0 0 auto}
+  .chan:active{transform:scale(.98)}
+  .chan.telegram{background:linear-gradient(120deg,#2aabee,#1d7fc4);color:#fff;box-shadow:0 6px 22px rgba(42,171,238,.35)}
+  .chan.whats{background:linear-gradient(120deg,#25d366,#128c4b);color:#fff;box-shadow:0 6px 22px rgba(37,211,102,.28)}
+  .chan.instagram{background:linear-gradient(120deg,#f9ce34,#ee2a7b 55%,#6228d7);color:#fff;box-shadow:0 6px 22px rgba(238,42,123,.30)}
+  .chan.youtube{background:linear-gradient(120deg,#ff3b30,#c40000);color:#fff;box-shadow:0 6px 22px rgba(255,0,0,.28)}
+  .chan.tiktok{background:linear-gradient(120deg,#1c1e2e,#010101 65%);color:#fff;border-color:rgba(255,255,255,.28);box-shadow:-3px 3px 0 rgba(37,244,238,.55),3px -3px 0 rgba(254,44,85,.55),0 6px 22px rgba(0,0,0,.45)}
+  .chan.x{background:linear-gradient(120deg,#333,#000 65%);color:#fff;border-color:rgba(255,255,255,.28);box-shadow:0 6px 22px rgba(255,255,255,.14)}
+  .meta-line{margin-top:16px;color:var(--faint);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 14px}
+  .meta-line b{color:var(--muted);font-weight:700}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:8px;margin:26px 0 0;border-bottom:1px solid var(--line)}
+  .tab{
+    appearance:none;background:none;border:none;color:var(--muted);font-size:16px;font-weight:800;
+    padding:12px 16px;min-height:48px;position:relative;border-radius:12px 12px 0 0;
+  }
+  .tab .count{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:700;vertical-align:2px;margin-left:6px;
+    background:rgba(168,85,247,.18);color:#d8b4fe;border-radius:999px;padding:2px 8px;
+  }
+  .tab[aria-selected="true"]{color:var(--ink)}
+  .tab[aria-selected="true"]::after{
+    content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:3px;border-radius:3px;
+    background:linear-gradient(90deg,var(--purple),var(--orange));
+  }
+
+  /* ---------- search ---------- */
+  .searchbox{margin-top:22px}
+  .searchbox label{display:block;font-weight:800;font-size:16px;margin-bottom:10px}
+  .searchrow{display:flex;gap:10px}
+  .searchrow input{
+    flex:1 1 auto;min-width:0;height:54px;border-radius:14px;border:1.5px solid var(--line);
+    background:rgba(13,7,22,.65);color:var(--ink);font-size:16px;padding:0 16px;outline:none;font-family:inherit;
+  }
+  .searchrow input::placeholder{color:var(--faint)}
+  .searchrow input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(168,85,247,.25)}
+  .btn-search{
+    flex:0 0 auto;height:54px;padding:0 22px;border:none;border-radius:14px;font-size:15.5px;font-weight:900;color:#fff;
+    background:linear-gradient(120deg,var(--purple2),var(--purple) 55%,var(--orange));
+    box-shadow:0 8px 24px rgba(124,58,237,.4);
+  }
+  .btn-search:active{transform:scale(.98)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{
+    min-height:38px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(168,85,247,.08);color:#e9d5ff;font-size:13.5px;font-weight:700;
+  }
+  .chip:active{background:rgba(168,85,247,.22)}
+
+  .info{
+    margin-top:20px;border:1px solid rgba(255,176,32,.35);background:rgba(255,150,20,.07);
+    border-radius:var(--radius);padding:14px 16px;color:#fde8c8;font-size:14px;line-height:1.55;
+    display:flex;gap:12px;
+  }
+  .info svg{flex:0 0 auto;width:20px;height:20px;margin-top:1px;color:var(--orange2)}
+  .info strong{color:#fff}
+
+  .results-head{margin:24px 0 12px;color:var(--muted);font-size:14px}
+  .results-head b{color:var(--ink)}
+
+  /* ---------- product cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .card{
+    text-align:left;width:100%;border:1px solid var(--line-soft);border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--card2),var(--card));color:var(--ink);
+    padding:16px;display:flex;flex-direction:column;gap:10px;min-height:44px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .card:hover{border-color:rgba(216,180,254,.5)}
+  .card:active{transform:scale(.99)}
+  .card h3{margin:0;font-size:15.5px;font-weight:700;line-height:1.35}
+  .badges{display:flex;flex-wrap:wrap;gap:6px}
+  .badge{font-size:11px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;color:#1a0b2e}
+  .badge.amazon{background:var(--amazon)}
+  .badge.shopee{background:var(--shopee);color:#fff}
+  .badge.ml{background:var(--ml)}
+  .badge.times{background:rgba(168,85,247,.2);color:#e9d5ff;text-transform:none;letter-spacing:0;font-size:11.5px}
+  .prices{display:flex;gap:18px;flex-wrap:wrap;margin-top:auto}
+  .price-block small{display:block;color:var(--faint);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+  .price{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:19px}
+  .price.best{color:var(--green)}
+  .price.last{color:var(--ink)}
+  .seen{color:var(--faint);font-size:12.5px;border-top:1px dashed var(--line-soft);padding-top:10px;display:flex;justify-content:space-between;gap:8px}
+  .seen .go{color:var(--orange2);font-weight:800;white-space:nowrap}
+
+  .empty{
+    border:1.5px dashed var(--line);border-radius:var(--radius);padding:34px 20px;text-align:center;color:var(--muted);
+    font-size:15px;line-height:1.6;
+  }
+  .empty b{color:var(--ink)}
+
+  /* ---------- detail ---------- */
+  .back{
+    margin-top:22px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;
+    border-radius:999px;border:1px solid var(--line);background:rgba(168,85,247,.1);color:#e9d5ff;
+    font-weight:800;font-size:14.5px;
+  }
+  .detail h2{margin:16px 0 8px;font-size:clamp(20px,4.6vw,28px);font-weight:900;line-height:1.2;letter-spacing:-.01em}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  @media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{border:1px solid var(--line-soft);border-radius:var(--radius);background:linear-gradient(180deg,var(--card2),var(--card));padding:14px}
+  .stat small{display:block;color:var(--faint);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+  .stat .v{font-family:"IBM Plex Mono",monospace;font-size:20px;font-weight:700}
+  .stat .v.green{color:var(--green)}
+  .stat .d{color:var(--muted);font-size:12.5px;margin-top:4px}
+  .panel{margin-top:16px;border:1px solid var(--line-soft);border-radius:var(--radius);background:linear-gradient(180deg,var(--card2),var(--card));padding:16px}
+  .panel h3{margin:0 0 4px;font-size:16px;font-weight:900}
+  .panel .hint{color:var(--faint);font-size:13px;margin:0 0 10px}
+  .chart{width:100%;height:auto;display:block}
+  .post-row{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line-soft);
+  }
+  .post-row:first-of-type{border-top:none}
+  .post-when{color:var(--muted);font-size:13.5px;min-width:118px}
+  .post-price{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:17px;margin-left:auto}
+  .post-price.best{color:var(--green)}
+  .best-tag{background:var(--green-dim);color:var(--green);border:1px solid rgba(46,224,111,.4);font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+  .coupon-used{font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.45;color:#fcd9a8;background:rgba(255,150,20,.1);border:1px dashed rgba(255,176,32,.45);padding:3px 9px;border-radius:8px}
+  .old-price{color:var(--faint);font-size:12.5px;text-decoration:line-through;font-family:"IBM Plex Mono",monospace}
+
+  /* ---------- coupons ---------- */
+  .coupon-list{display:flex;flex-direction:column;gap:12px}
+  .coupon{
+    border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px;
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .coupon.expired{opacity:.55}
+  .coupon.expired .code-btn,.coupon.expired .code-none,.coupon.expired .discount{
+    text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--red);
+  }
+  .coupon.expired .code-btn{border-color:rgba(185,168,217,.4);color:var(--muted);background:rgba(168,85,247,.05)}
+  .coupon.expired .code-btn svg{color:var(--faint)}
+  .coupon-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .code-btn{
+    display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:9px 16px;border-radius:12px;
+    border:1.5px dashed rgba(255,176,32,.6);background:rgba(255,150,20,.08);color:#ffe1b0;
+    font-family:"IBM Plex Mono",monospace;font-size:16.5px;font-weight:700;letter-spacing:.02em;word-break:break-all;text-align:left;
+  }
+  .code-btn svg{width:16px;height:16px;flex:0 0 auto;color:var(--orange2)}
+  .code-btn:active{background:rgba(255,150,20,.2)}
+  .code-none{color:var(--muted);font-weight:700;font-size:14.5px}
+  .discount{font-size:19px;font-weight:900;color:var(--green);margin-left:auto;white-space:nowrap}
+  .coupon.expired .discount{color:var(--muted)}
+  .terms{color:var(--muted);font-size:13.5px;line-height:1.6}
+  .terms b{color:var(--ink);font-weight:700}
+  .validity{font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:6px 14px}
+  .validity .exp{color:var(--red);font-weight:800}
+  .validity .today{color:var(--orange2);font-weight:800}
+
+  footer{margin-top:40px;border-top:1px solid var(--line-soft);padding-top:18px;color:var(--faint);font-size:13px;line-height:1.65}
+  footer a{color:#d8b4fe;font-weight:700;text-decoration:none;padding:4px 0;display:inline-block}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+    background:#241145;border:1px solid rgba(46,224,111,.5);color:#d9ffe6;font-weight:800;font-size:14.5px;
+    padding:12px 20px;border-radius:999px;box-shadow:0 12px 34px rgba(0,0,0,.5);z-index:50;max-width:92vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  [hidden]{display:none !important}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 22h36c6 0 10 5.4 10 12.4 0 5.6-3.6 9.6-8.4 9.6-3 0-5.2-1.6-7.4-4.2H19.8C17.6 42.4 15.4 44 12.4 44 7.6 44 4 40 4 34.4 4 27.4 8 22 14 22Z" stroke="#d8b4fe" stroke-width="3.4" transform="translate(0,2)"/>
+          <path d="M18 29v9M13.5 33.5h9" stroke="#ff7a1a" stroke-width="3.4"/>
+          <circle cx="45" cy="30" r="2.6" fill="#ff7a1a"/>
+          <circle cx="51" cy="36" r="2.6" fill="#a855f7"/>
+        </svg>
+      </div>
+      <h1>Tambadanga Promos<br /><span class="grad">Histórico de preços</span></h1>
+    </div>
+    <p class="subtitle">Quer saber se a oferta de hoje é boa mesmo? Aqui você confere <strong>por quanto cada produto já foi postado no canal</strong> — melhor preço já registrado, último preço e todos os cupons que já divulgamos.</p>
+    <div class="channels">
+      <a class="chan telegram" href="https://t.me/tambadangapromos" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.3 3.2 11.9c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.6Z"/></svg>
+        Canal no Telegram
+      </a>
+      <a class="chan whats" href="https://bit.ly/tambadanga-whats" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+        Canal no WhatsApp
+      </a>
+      <a class="chan instagram" href="https://www.instagram.com/tambadanga/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+        Instagram @tambadanga
+      </a>
+      <a class="chan youtube" href="https://www.youtube.com/@Tambadanga" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.6c-.3-1-1.1-1.8-2-2C18.6 4 12 4 12 4s-6.6 0-8.5.4c-.9.2-1.7 1-2 2C1 8.1 1 12 1 12s0 3.9.5 5.6c.3 1 1.1 1.8 2 2 1.9.4 8.5.4 8.5.4s6.6 0 8.5-.4c.9-.2 1.7-1 2-2 .5-1.7.5-5.6.5-5.6ZM9.8 15.5v-7l6 3.5-6 3.5Z"/></svg>
+        YouTube @Tambadanga
+      </a>
+      <a class="chan tiktok" href="https://www.tiktok.com/@tambadanga" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 6.7a4.83 4.83 0 0 1-3.8-4.3V2h-3.4v13.7a2.9 2.9 0 0 1-5.2 1.7 2.9 2.9 0 0 1 2.3-4.6c.3 0 .6 0 .9.1V9.4a6.8 6.8 0 0 0-1-.1A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.9-4.4v-7a8.16 8.16 0 0 0 4.7 1.5V6.8c-.3 0-.7 0-1-.1Z"/></svg>
+        TikTok @tambadanga
+      </a>
+      <a class="chan x" href="https://x.com/Tambadangapromo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25H8.08l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg>
+        X @Tambadangapromo
+      </a>
+    </div>
+    <div class="meta-line" id="metaLine"></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Histórico">
+    <button class="tab" id="tabProdutos" role="tab" aria-selected="true">Produtos<span class="count" id="countProdutos"></span></button>
+    <button class="tab" id="tabCupons" role="tab" aria-selected="false">Cupons<span class="count" id="countCupons"></span></button>
+  </nav>
+
+  <!-- ======== PRODUTOS ======== -->
+  <section id="viewProdutos">
+    <div id="listView">
+      <form class="searchbox" id="searchForm">
+        <label for="searchInput">Qual produto você quer conferir?</label>
+        <div class="searchrow">
+          <input id="searchInput" type="search" placeholder="Buscar produto (ex.: monitor, DualSense, SSD)" autocomplete="off" enterkeyhint="search" />
+          <button class="btn-search" type="submit">Buscar</button>
+        </div>
+        <div class="chips" id="chips"></div>
+      </form>
+
+      <div class="info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <div><strong>Só preços de promoção.</strong> Este histórico mostra apenas os valores postados como oferta no Tambadanga Promos. Não é o preço normal do mercado — e os preços podem ter mudado desde a postagem. Confira na loja antes de comprar.</div>
+      </div>
+
+      <p class="results-head" id="resultsHead"></p>
+      <div class="grid" id="productGrid"></div>
+      <div class="empty" id="productEmpty" hidden>
+        Nenhum produto encontrado com esse termo.<br />Tente só o modelo ou uma palavra-chave, como <b>monitor</b> ou <b>DualSense</b>.
+      </div>
+    </div>
+
+    <div id="detailView" class="detail" hidden></div>
+  </section>
+
+  <!-- ======== CUPONS ======== -->
+  <section id="viewCupons" hidden>
+    <form class="searchbox" id="couponForm">
+      <label for="couponInput">Buscar cupom</label>
+      <div class="searchrow">
+        <input id="couponInput" type="search" placeholder="Buscar por código ou loja (ex.: MELI, Shopee, Amazon)" autocomplete="off" enterkeyhint="search" />
+        <button class="btn-search" type="submit">Buscar</button>
+      </div>
+      <div class="chips" id="couponChips"></div>
+    </form>
+
+    <div class="info">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <div><strong>Toque no código para copiar.</strong> Cupons podem expirar ou esgotar a qualquer momento, e nem sempre a validade é informada pela loja. Teste no carrinho antes de fechar a compra.</div>
+    </div>
+
+    <p class="results-head" id="couponHead"></p>
+    <div class="coupon-list" id="couponList"></div>
+    <div class="empty" id="couponEmpty" hidden>
+      Nenhum cupom encontrado com esse termo.<br />Tente buscar pela loja: <b>Mercado Livre</b>, <b>Shopee</b> ou <b>Amazon</b>.
+    </div>
+  </section>
+
+  <footer>
+    Histórico montado a partir das ofertas e cupons postados nos canais do Tambadanga Promos.
+    Os links dos canais podem conter links de afiliado — comprando por eles, você apoia o canal sem pagar nada a mais.<br />
+    <a href="https://t.me/tambadangapromos" target="_blank" rel="noopener">Telegram</a> ·
+    <a href="https://bit.ly/tambadanga-whats" target="_blank" rel="noopener">WhatsApp</a> ·
+    <a href="https://www.instagram.com/tambadanga/" target="_blank" rel="noopener">Instagram @tambadanga</a> ·
+    <a href="https://www.youtube.com/@Tambadanga" target="_blank" rel="noopener">YouTube @Tambadanga</a> ·
+    <a href="https://www.tiktok.com/@tambadanga" target="_blank" rel="noopener">TikTok @tambadanga</a> ·
+    <a href="https://x.com/Tambadangapromo" target="_blank" rel="noopener">X @Tambadangapromo</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* Dados reais: ofertas e cupons postados no canal @tambadangapromos. */
+var OFFERS = [{"produto": "Console Nintendo Switch OLED Bundle Super Mario Bros. Wonder", "loja": "Shopee", "preco": 1526.0, "preco_antigo": 1999.0, "cupom": "1212D4SH0", "posted_at": "2026-12-12T00:25:18.412964-03:00"}, {"produto": "Sackboy: Uma Grande Aventura - PlayStation 5", "loja": "Amazon", "preco": 68.0, "preco_antigo": 177.59, "cupom": "amoprime20", "posted_at": "2026-12-12T00:25:18.412964-03:00"}, {"produto": "Controle sem fio PlayStation DualSense – Edição Limitada Adamantium de Marvel's Wolverine", "loja": "Amazon", "preco": 376.0, "preco_antigo": 599.9, "cupom": "ACESSORIOS10", "posted_at": "2026-12-12T02:24:00.310710-03:00"}, {"produto": "Demon's Souls – PlayStation 5", "loja": "Amazon", "preco": 114.92, "preco_antigo": 224.0, "posted_at": "2026-12-12T02:24:00.310710-03:00"}, {"produto": "Horizon Zero Dawn Remastered Edition", "loja": "Amazon", "preco": 88.56, "preco_antigo": 134.0, "posted_at": "2026-12-12T02:24:00.310710-03:00"}, {"produto": "Controle sem fio DualSense Edge - Midnight Black", "loja": "Amazon", "preco": 1034.1, "preco_antigo": 1449.9, "cupom": "ACESSORIOS10", "posted_at": "2026-12-12T07:40:52.450854-03:00"}, {"produto": "Monitor LG 24 IPS 144Hz Full HD 24U411B-B", "loja": "Mercado Livre", "preco": 429, "preco_antigo": 505.08, "cupom": "SEMPREOFF", "posted_at": "2026-12-12T08:23:53.524648-03:00"}, {"produto": "Monitor LG UltraGear 32 QHD 165Hz 32GN600", "loja": "Mercado Livre", "preco": 899, "preco_antigo": 1049, "cupom": "SEMPREOFF", "posted_at": "2026-12-12T08:23:53.524648-03:00"}, {"produto": "Mouse sem fio Redragon King Ultra M999 Tri-mode com base de carregamento", "loja": "Mercado Livre", "preco": 152, "preco_antigo": 179.91, "cupom": "SEMPREOFF", "posted_at": "2026-12-12T08:23:53.524648-03:00"}, {"produto": "Controle sem fio PlayStation DualSense Edicao Limitada Amarelo Marvel's Wolverine", "loja": "Amazon", "preco": 391.99, "preco_antigo": 489.99, "cupom": "ACESSORIOS10", "posted_at": "2026-12-12T08:23:53.524648-03:00"}, {"produto": "Smart TV LG Nano UHD AI 4K NU850 50 Polegadas 2026", "loja": "Mercado Livre", "preco": 2184, "cupom": "SEMPREOFF", "posted_at": "2026-12-12T08:27:49.405660-03:00"}, {"produto": "Ghost of Tsushima – Edição Padrão (PS4, mídia física)", "loja": "Amazon", "preco": 47.92, "preco_antigo": 81.5, "cupom": "SONYGAMES20", "posted_at": "2026-12-12T08:33:16.400888-03:00"}, {"produto": "Monitor Gamer ARZOPA M1RC 27 2K QHD 180Hz IPS 1ms", "loja": "Shopee", "preco": 717, "cupom": "NASH0COMPENSAF", "posted_at": "2026-12-12T10:23:22.390560-03:00"}, {"produto": "Monitor Gamer LG UltraGear 27 Full HD 240Hz 1ms IPS 27GN750-B", "loja": "Shopee", "preco": 643, "cupom": "NASH0COMPENSAF", "posted_at": "2026-12-12T10:23:22.390560-03:00"}, {"produto": "Console Nintendo Switch OLED Bundle Super Mario Bros. Wonder", "loja": "Shopee", "preco": 1434, "cupom": "NASH0COMPENSAF", "posted_at": "2026-12-12T10:23:22.390560-03:00"}, {"produto": "Monitor Gamer AOC AGON G50 27 144Hz 0,5ms IPS HDR10 G-SYNC 27G50F", "loja": "Amazon", "preco": 596.5, "posted_at": "2026-12-12T10:23:22.390560-03:00"}, {"produto": "Console Nintendo Switch OLED Bundle Super Mario Bros. Wonder", "loja": "Shopee", "preco": 1434, "preco_antigo": 1999, "cupom": "NASH0COMPENSAF", "posted_at": "2026-12-12T10:28:02.088129-03:00"}, {"produto": "Monitor Gamer Curvo AOC AGON 34 Ultrawide WQHD 180Hz U34G4C", "loja": "Shopee", "preco": 1195, "cupom": "NASH0COMPENSAF", "posted_at": "2026-12-12T10:28:02.088129-03:00"}, {"produto": "Volante Logitech G920 Driving Force Xbox/PC", "loja": "Shopee", "preco": 1195, "cupom": "NASH0COMPENSAF", "posted_at": "2026-12-12T10:28:02.088129-03:00"}, {"produto": "Octopath Traveler - Nintendo Switch 2", "loja": "Amazon", "preco": 174.93, "preco_antigo": 349.9, "cupom": "GAMES30", "posted_at": "2026-12-12T10:28:02.088129-03:00"}, {"produto": "Notebook VAIO FE16 AMD Ryzen 3-7330U Linux 8GB RAM 256GB SSD 16 IPS Full HD", "loja": "Mercado Livre", "preco": 2464, "cupom": "OFFAQUIHOJE", "posted_at": "2026-12-12T10:29:06.188755-03:00"}, {"produto": "Smart TV Philips 50 QLED 4K 50PQG7811/78 HDR10+ Dolby Atmos", "loja": "Mercado Livre", "preco": 1979, "posted_at": "2026-12-12T10:29:06.188755-03:00"}, {"produto": "Suporte Articulado Para Monitor Zinnia Nimbo 110 Soft Blue Edition, 17 a 32 Pol, Branco", "loja": "Shopee", "preco": 87, "cupom": "F3ST4D3PR3C0", "posted_at": "2026-12-12T10:35:17.857364-03:00"}, {"produto": "Gabinete Gamer Mancer CV700B, Mini-Tower, Lateral de Vidro, Com 2 Fans, Preto", "loja": "Shopee", "preco": 215, "cupom": "F3ST4D3PR3C0", "posted_at": "2026-12-12T10:35:17.857364-03:00"}, {"produto": "Headset Gamer Redragon Mento H270-RGB Preto com fio", "loja": "Amazon", "preco": 98.9, "preco_antigo": 154.99, "posted_at": "2026-12-12T10:37:57.145471-03:00"}, {"produto": "Smart TV Philips Ambilight 50 4K Titan OS 50PUG8100/78 HDR10+/Dolby Atmos VRR/ALLM", "loja": "Amazon", "preco": 2188.89, "preco_antigo": 2899, "posted_at": "2026-12-12T10:44:37.068602-03:00"}, {"produto": "Smart TV PRO LG 65 4K Ultra HD AI 65UN85C", "loja": "Mercado Livre", "preco": 3449, "cupom": "OFFAQUIHOJE", "posted_at": "2026-12-12T10:44:37.068602-03:00"}, {"produto": "Fone De Ouvido Gamer Headset Havit H2015D Pc/Xbox/Ps4/Ps5", "loja": "Amazon", "preco": 121.73, "preco_antigo": 189.0, "posted_at": "2026-12-12T11:27:21.400828-03:00"}, {"produto": "Notebook Samsung Galaxy Book4 Intel Core i5-1335U 16GB 512GB SSD Iris Xe 15.6 Full HD Windows 11", "loja": "Mercado Livre", "preco": 3829.99, "posted_at": "2026-12-12T11:27:21.400828-03:00"}, {"produto": "Monitor Gamer Samsung Odyssey G5 32 Curvo QHD 165Hz 1ms 1000R", "loja": "Shopee", "preco": 914.0, "posted_at": "2026-12-12T11:30:06.470197-03:00"}, {"produto": "Dragon Quest Monsters: The Withered World - PS5", "loja": "Amazon", "preco": 255.43, "cupom": "GAMES20", "posted_at": "2026-12-12T11:30:06.470197-03:00"}, {"produto": "Mouse Gamer Sem Fio Logitech G305 LIGHTSPEED", "loja": "Amazon", "preco": 169.99, "posted_at": "2026-12-12T11:36:01.845506-03:00"}, {"produto": "Death Stranding 2: On the Beach - PlayStation 5", "loja": "Amazon", "preco": 148.0, "preco_antigo": 399.9, "cupom": "SONYGAMES20", "posted_at": "2026-12-12T11:36:50.466128-03:00"}, {"produto": "Teclado Membrana Gamer Redragon Shiva 61 RGB Preto ABNT2 K522-RGB PT", "loja": "Amazon", "preco": 120.0, "preco_antigo": 154.18, "posted_at": "2026-12-12T11:44:34.033281-03:00"}, {"produto": "Smart TV TCL 55 QLED 4K P8LS Bluetooth Google TV 55P8LS", "loja": "Mercado Livre", "preco": 2829.6, "cupom": "OFERTAHOJE", "posted_at": "2026-12-12T12:00:49.920460-03:00"}, {"produto": "Teclado Gamer Magnético Dareu Cool68 Ice Black 8000Hz Rapid Trigger 0,01mm Hot Swap Switch Ice Blade RGB", "loja": "Mercado Livre", "preco": 217, "cupom": "GARANTENOML", "posted_at": "2026-12-12T12:04:59.292226-03:00"}, {"produto": "Processador AMD Ryzen 5 5500, 6 núcleos/12 threads, 3.6GHz (4.2GHz Turbo), 16MB, AM4, Box", "loja": "Shopee", "preco": 478, "posted_at": "2026-12-12T12:20:25.500602-03:00"}, {"produto": "Monitor Gamer ASUS TUF Gaming Series 5, 27\", Full HD, Fast IPS, 260Hz, 0.3ms, HDR10, FreeSync - VG279QM5F", "loja": "Shopee", "preco": 745.93, "posted_at": "2026-12-12T12:20:26.590050-03:00"}, {"produto": "Monitor Gamer Samsung Odyssey G5 32 Curvo QHD 165Hz 1ms 1000R", "loja": "Shopee", "preco": 822.48, "posted_at": "2026-12-12T12:20:27.826809-03:00"}, {"produto": "Cadeira de Escritório Redragon Office Hela Cinza/Branco C214-W", "loja": "Amazon", "preco": 419.9, "preco_antigo": 499.0, "posted_at": "2026-12-12T12:22:33.552945-03:00"}, {"produto": "Processador AMD Ryzen 5 5500 6-Cores 12-Threads 3.6GHz (4.2GHz Turbo) AM4", "loja": "Shopee", "preco": 478.4, "posted_at": "2026-12-12T12:22:33.552945-03:00"}, {"produto": "Teclado Gamer Magnético Dareu Cool68 Ice Black 8000Hz Rapid Trigger", "loja": "Mercado Livre", "preco": 217.0, "preco_antigo": 319.99, "cupom": "GARANTENOML", "posted_at": "2026-12-12T12:22:33.552945-03:00"}, {"produto": "Teclado Mecânico Sem Fio Attack Shark X85 Pro 75% Tela TFT Preto Estrelado Português Brasil", "loja": "Mercado Livre", "preco": 239, "cupom": "GARANTENOML", "posted_at": "2026-12-12T12:24:41.364146-03:00"}, {"produto": "Hisense Smart TV UHD 4K Hi-QLED 75\" 75Q6QV", "loja": "Amazon", "preco": 3704.04, "preco_antigo": 5699.0, "posted_at": "2026-12-12T12:30:44.788747-03:00"}, {"produto": "Silent Hill f Day One Edition – PS5 (mídia física)", "loja": "Mercado Livre", "preco": 185.91, "preco_antigo": 316.42, "cupom": "GARANTENOML", "posted_at": "2026-12-12T12:33:35.400700-03:00"}, {"produto": "Controle Sem Fio Sony DualSense PlayStation 5 Midnight Black", "loja": "Shopee", "preco": 286, "cupom": "70OFFN01212", "posted_at": "2026-12-12T13:13:45.994620-03:00"}, {"produto": "Processador AMD Ryzen 5 7500F AM5 6 nucleos/12 threads", "loja": "Shopee", "preco": 735, "cupom": "70OFFN01212", "posted_at": "2026-12-12T13:13:45.994620-03:00"}, {"produto": "Mouse Gamer Sem Fio Ajazz AJ139 V2 12.000 DPI Branco", "loja": "Mercado Livre", "preco": 115, "cupom": "GARANTENOML", "posted_at": "2026-12-12T13:13:45.994620-03:00"}, {"produto": "Alan Wake 2 Deluxe Edition – PS5 (mídia física)", "loja": "Mercado Livre", "preco": 223, "preco_antigo": 405.03, "cupom": "GARANTENOML", "posted_at": "2026-12-12T13:15:32.245089-03:00"}, {"produto": "Câmbio Logitech G Driving Force padrão H – preto", "loja": "Mercado Livre", "preco": 243, "preco_antigo": 321.5, "cupom": "GARANTENOML", "posted_at": "2026-12-12T13:15:32.245089-03:00"}, {"produto": "Controle Sem Fio Microsoft Xbox Wireless Series X|S Carbon Black", "loja": "Shopee", "preco": 275, "cupom": "70OFFN01212", "posted_at": "2026-12-12T13:18:04.340247-03:00"}, {"produto": "Monitor Gamer TCL 24G54 24\" Full HD Mini LED 100Hz Branco", "loja": "Shopee", "preco": 486.68, "cupom": "70OFFN01212", "posted_at": "2026-12-12T13:18:05.726387-03:00"}, {"produto": "Controle Nintendo Switch Pro Preto", "loja": "Shopee", "preco": 255, "cupom": "BORACOMPR4RAF", "posted_at": "2026-12-12T13:18:07.143632-03:00"}, {"produto": "Mouse Gamer Sem Fio Logitech G703 Lightspeed HERO 25K RGB", "loja": "Shopee", "preco": 225, "cupom": "BORACOMPR4RAF", "posted_at": "2026-12-12T13:18:08.621699-03:00"}, {"produto": "Monitor Gamer Mancer Horizon Z4 Pro 27\" VA Full HD 1ms 200Hz HDMI/DP MCR-HZ4PRO27-BL2", "loja": "Shopee", "preco": 640, "posted_at": "2026-12-12T13:23:20.375600-03:00"}, {"produto": "Monitor LG Gamer 24\" IPS Full HD 100Hz 5ms 24MS500-B", "loja": "Shopee", "preco": 446, "cupom": "70OFFN01212", "posted_at": "2026-12-12T13:23:20.375600-03:00"}, {"produto": "Controle Sem Fio Xbox - Shock Blue", "loja": "Shopee", "preco": 279, "cupom": "70OFFN01212", "posted_at": "2026-12-12T13:23:20.375600-03:00"}, {"produto": "Processador AMD Ryzen 5 7600X3D 4.1GHz (4.7GHz Max Turbo) Cache 96MB 6 núcleos/12 threads AM5", "loja": "Shopee", "preco": 1543.55, "posted_at": "2026-12-12T13:23:20.375600-03:00"}, {"produto": "Monitor LG UltraFine 27\" 4K UHD IPS - 27U711B", "loja": "Shopee", "preco": 959.47, "preco_antigo": 1904.83, "posted_at": "2026-12-12T13:24:50.107412-03:00"}, {"produto": "Monitor Gamer AOC AGON G50 24\" 144Hz 0,5ms IPS HDR10 G-SYNC 24G50F", "loja": "Shopee", "preco": 505, "preco_antigo": 1067.24, "cupom": "70OFFN01212", "posted_at": "2026-12-12T13:24:50.107412-03:00"}, {"produto": "Projetor HY320 Hardline Smart TV Android WiFi 6 390 ANSI Lumens Full HD suporte 4K HDMI Bluetooth", "loja": "Mercado Livre", "preco": 161, "cupom": "GARANTENOML", "posted_at": "2026-12-12T13:28:12.368346-03:00"}, {"produto": "Controles Nintendo Switch 2 Joy-Con 2 Azul Claro e Vermelho Claro (par)", "loja": "Shopee", "preco": 469, "cupom": "70OFFN01212", "posted_at": "2026-12-12T13:28:12.368346-03:00"}, {"produto": "Monitor Gamer Philips 24\" Evnia IPS 144Hz 0,5ms Full HD", "loja": "Shopee", "preco": 470.03, "cupom": "70OFFN01212", "posted_at": "2026-12-12T14:01:38.518940-03:00"}, {"produto": "Headset Gamer HyperX Cloud III Preto/Vermelho Drivers 53mm", "loja": "Shopee", "preco": 313.5, "cupom": "BORACOMPR4RAF", "posted_at": "2026-12-12T14:01:38.518940-03:00"}, {"produto": "Monitor Gamer TCL 27P1AD 27\" Full HD Branco Bivolt", "loja": "Shopee", "preco": 735, "posted_at": "2026-12-12T14:01:38.518940-03:00"}, {"produto": "Marvel's Wolverine – PlayStation 5 (Edição Padrão)", "loja": "Shopee", "preco": 192.76, "preco_antigo": 399.9, "cupom": "BORACOMPR4RAF", "posted_at": "2026-12-12T14:02:54.336539-03:00"}, {"produto": "Base de carregamento do controle PlayStation VR2 Sense", "loja": "Amazon", "preco": 139.9, "preco_antigo": 299.9, "posted_at": "2026-12-12T14:02:54.336539-03:00"}, {"produto": "Notebook Positivo Vision P15M Ryzen 5 3500U 8GB RAM 128GB SSD Wi-Fi 6 Linux tela 15,6\" Full HD IPS", "loja": "Mercado Livre", "preco": 2374.0, "preco_antigo": 2999.0, "cupom": "TECHPRACASA", "posted_at": "2026-12-12T14:06:45.872121-03:00"}, {"produto": "Notebook Acer Aspire Go 15 Intel Core i5-120U 8GB RAM 256GB SSD tela 15,3\" IPS WUXGA Linux AG15-51P-59SM", "loja": "Mercado Livre", "preco": 2929.0, "cupom": "TECHPRACASA", "posted_at": "2026-12-12T14:16:44.904261-03:00"}, {"produto": "Monitor Gamer Gigabyte 24.5\" GS25F14 SS IPS 144Hz 1ms HDR10", "loja": "Mercado Livre", "preco": 466, "cupom": "XQMELIMAIS", "posted_at": "2026-12-12T14:22:46.013133-03:00"}, {"produto": "Notebook Acer Aspire Go 15 Intel Core i5-1334U 8GB RAM 256GB SSD tela 15,3\" IPS WUXGA Linux AG15-51P-54EV", "loja": "Mercado Livre", "preco": 2845, "cupom": "TECHPRACASA", "posted_at": "2026-12-12T14:22:46.013133-03:00"}, {"produto": "Dark Souls Trilogy PS4 EUR mídia física", "loja": "Mercado Livre", "preco": 185.98, "cupom": "XQMELIMAIS", "posted_at": "2026-12-12T14:37:29.688021-03:00"}, {"produto": "Smart TV Hisense HI-QLED 4K 65\" Dolby Atmos, Dolby Gaming e Alexa - 65Q6QV", "loja": "Mercado Livre", "preco": 2499, "cupom": "TECHPRACASA", "posted_at": "2026-12-12T14:52:01.280601-03:00"}, {"produto": "Marvel's Guardians of the Galaxy: Encore Edition - Nintendo Switch 2 (midia fisica)", "loja": "Shopee", "preco": 227.98, "cupom": "BORACOMPR4RAF", "posted_at": "2026-12-12T14:58:11.293499-03:00"}, {"produto": "Mouse sem fio Logitech Pebble 2 M350s Bluetooth - Rosa", "loja": "Amazon", "preco": 79.9, "preco_antigo": 123.9, "posted_at": "2026-12-12T14:58:11.293499-03:00"}, {"produto": "Headset Gamer Havit H2230D com Microfone Destacável para PC, Playstation e Xbox", "loja": "Mercado Livre", "preco": 94.73, "posted_at": "2026-12-12T15:06:58.911512-03:00"}, {"produto": "Headset sem fio PlayStation PULSE Elite – Midnight Black", "loja": "Amazon", "preco": 690.21, "preco_antigo": 999.9, "cupom": "ACESSORIOS10", "posted_at": "2026-12-12T15:12:35.350689-03:00"}, {"produto": "Gabinete Gamer Pcyes Forcefield V2 Black Vulcan vidro aquario M-ATX Gffv2bv", "loja": "Shopee", "preco": 218.0, "posted_at": "2026-12-12T15:17:56.916449-03:00"}, {"produto": "Headset Gamer Sem Fio HyperX Cloud Jet Bluetooth 5.3 Até 25h Preto AJ0T1AA", "loja": "Amazon", "preco": 292.0, "preco_antigo": 461.9, "posted_at": "2026-12-12T15:18:04.336338-03:00"}, {"produto": "Mouse Gamer sem Fio HyperX Pulsefire Haste 2 Preto 61g Até 26000 DPI", "loja": "Amazon", "preco": 284.9, "preco_antigo": 349.9, "posted_at": "2026-12-12T15:18:04.336338-03:00"}, {"produto": "Jogo Dragon's Dogma II: Dark Arisen - Mídia Física - PS5", "loja": "Shopee", "preco": 180.41, "cupom": "BORACOMPR4RAF", "posted_at": "2026-12-12T15:22:43.621580-03:00"}, {"produto": "Fonte ATX MSI 650W MAG 80 Plus Bronze (306-7ZPAX39-HH9)", "loja": "Shopee", "preco": 237.5, "cupom": "3C0N0M1Z4R20", "posted_at": "2026-12-12T15:24:44.261834-03:00"}, {"produto": "Headset Gamer Havit Fuxi H5D RGB Drivers 50mm Conexao P3 Multiplataforma Preto e Vermelho", "loja": "Shopee", "preco": 89.0, "cupom": "3C0N0M1Z4R20", "posted_at": "2026-12-12T15:27:57.437301-03:00"}, {"produto": "Controle Sem Fio Sony DualSense Hyperpop PS5 Remix Green Verde 1000048534", "loja": "Shopee", "preco": 330.2, "cupom": "BORACOMPR4RAF", "posted_at": "2026-12-12T15:32:29.861806-03:00"}, {"produto": "Controle sem fio Sony DualSense PS5 – Midnight Black", "loja": "Shopee", "preco": 307.8, "posted_at": "2026-12-12T15:34:46.422138-03:00"}, {"produto": "Monitor Gamer TCL 24G54 24\" Mini LED Full HD 100Hz HDR400 – Branco", "loja": "Shopee", "preco": 481.0, "cupom": "70OFFN01212", "posted_at": "2026-12-12T15:34:48.708201-03:00"}, {"produto": "Placa-mãe Gigabyte B650M H Micro-ATX AM5 DDR5 (Ryzen 7000/8000/9000)", "loja": "Amazon", "preco": 668.67, "preco_antigo": 965.0, "posted_at": "2026-12-12T15:34:51.109891-03:00"}, {"produto": "Gabinete Gamer Redragon Strafe Flow RGB Infernal Dragon Preto e Vermelho ATX Mid Tower Sem Fans", "loja": "Amazon", "preco": 409.07, "posted_at": "2026-12-12T15:37:19.975935-03:00"}, {"produto": "Console de Jogos J36S Ultra Portátil Tela 3,45 Polegadas WiFi e Suporte a Cartão microSD", "loja": "Shopee", "preco": 178.6, "posted_at": "2026-12-12T15:41:49.399373-03:00"}, {"produto": "Monitor Gamer Acer Nitro ED343CUR 34 Curvo Ultrawide QuadHD 120Hz 1ms", "loja": "Amazon", "preco": 1477, "preco_antigo": 1987.77, "posted_at": "2026-12-12T15:43:49.913409-03:00"}, {"produto": "Jogo Marvel's Spider-Man: Miles Morales Midia Fisica PS5", "loja": "Shopee", "preco": 81.72, "cupom": "3C0N0M1Z4R20", "posted_at": "2026-12-12T15:45:55.638312-03:00"}, {"produto": "Processador AMD Ryzen 7 7700X3D, 8 núcleos/16 threads, AM5, até 4,5 GHz (100-100002235WOF)", "loja": "Shopee", "preco": 1783.77, "cupom": "cupom resgatável na página de cupons da Shopee (sem código)", "posted_at": "2026-12-12T15:51:04.159192-03:00"}, {"produto": "Gabinete Gamer Ninja Akyra X2, Mid Tower, Vidro Temperado, M-ATX, Com 2 Fans, Sem Fonte, Preto", "loja": "Shopee", "preco": 142, "preco_antigo": 224.99, "cupom": "3C0N0M1Z4R20", "posted_at": "2026-12-12T16:08:45.641141-03:00"}, {"produto": "Headset Gamer Redragon Zeus Lite Preto Drivers 53mm com Microfone Removível", "loja": "Mercado Livre", "preco": 136, "preco_antigo": 209, "posted_at": "2026-12-12T16:08:45.641141-03:00"}, {"produto": "Marvel Tōkon: Fighting Souls - PS5", "loja": "Amazon", "preco": 183.12, "preco_antigo": 339.9, "cupom": "SONYGAMES20", "posted_at": "2026-12-12T16:08:45.641141-03:00"}, {"produto": "Water Cooler Kalkan Aura Lite 360mm ARGB Preto", "loja": "Mercado Livre", "preco": 179.5, "preco_antigo": 300.99, "cupom": "OFERTAHOJE", "posted_at": "2026-12-12T16:23:21.823316-03:00"}, {"produto": "Processador AMD Ryzen 5 7600, 3.8GHz (5.1GHz Max Turbo), Cache 38MB, 6 Núcleos, 12 Threads, AM5, Com Vídeo Integrado", "loja": "Shopee", "preco": 891, "cupom": "cupons resgatáveis na página 12.12 da Shopee (sem código)", "posted_at": "2026-12-12T16:24:25.170353-03:00"}, {"produto": "Suporte Monitor Articulado Elements Axion Duplo Branco", "loja": "Mercado Livre", "preco": 193, "cupom": "MELHORESOFERTAS", "posted_at": "2026-12-12T16:24:25.170353-03:00"}, {"produto": "Smart TV 55\" Samsung 4K UHD Crystal UHD UN55U8000HGXZD One UI Tizen 2026", "loja": "Shopee", "preco": 2129, "cupom": "cupons resgatáveis na página de cupons da Shopee (sem código)", "posted_at": "2026-12-12T16:38:29.326576-03:00"}, {"produto": "Smart TV 50\" Philco QLED UHD Roku P50CRA", "loja": "Shopee", "preco": 1490, "cupom": "cupons resgatáveis na página de cupons da Shopee (sem código)", "posted_at": "2026-12-12T16:38:29.326576-03:00"}, {"produto": "Gabinete Gamer Pichau Osiris, Mini-Tower, Lateral de Vidro, Preto, PG-OSI-BK", "loja": "Shopee", "preco": 206.06, "cupom": "cupons resgatáveis na página de cupons da Shopee (sem código)", "posted_at": "2026-12-12T16:38:29.326576-03:00"}, {"produto": "Memória RAM 16GB 3200MHz Pro Gamer para PC Desktop", "loja": "Mercado Livre", "preco": 595, "cupom": "SEMPREOFF", "posted_at": "2026-12-12T16:43:16.422434-03:00"}, {"produto": "Suporte Articulado para Monitor 13 a 32\" Pistão a Gás Ajustável Zinnia Nimbo 110 Preto", "loja": "Shopee", "preco": 77, "cupom": "cupons resgatáveis na página de cupons da Shopee (sem código)", "posted_at": "2026-12-12T16:43:16.422464-03:00"}, {"produto": "Monitor Gamer Dahua 27\" Curvo 240Hz 1ms Full HD Painel VA", "loja": "Shopee", "preco": 598, "cupom": "cupons resgatáveis na página de cupons da Shopee (sem código)", "posted_at": "2026-12-12T16:53:03.430360-03:00"}, {"produto": "Monitor Gamer 27\" Acer Nitro KG3 Full HD 120Hz IPS 1ms KG273 G0bi", "loja": "Mercado Livre", "preco": 534.39, "cupom": "MELHORESOFERTAS", "posted_at": "2026-12-12T16:58:37.642043-03:00"}, {"produto": "TV Box Roku Streaming Stick Original", "loja": "Shopee", "preco": 152, "cupom": "cupons resgatáveis na página de cupons da Shopee (sem código)", "posted_at": "2026-12-12T16:58:37.642043-03:00"}, {"produto": "Tablet VAIO TL10 4GB RAM 128GB Tela 10.4\" 2K 4G com Teclado Magnético", "loja": "Mercado Livre", "preco": 1093.88, "cupom": "D4MELI", "posted_at": "2026-12-12T16:58:37.642043-03:00"}, {"produto": "Jogo Final Fantasy Resonance, Mídia Física, PS5", "loja": "Amazon", "preco": 182.43, "cupom": "GAMES20", "posted_at": "2026-12-12T17:04:41.060330-03:00"}, {"produto": "Monitor Gamer LG UltraGear 25G523B-B 25\" Full HD IPS 200Hz 1ms", "loja": "Shopee", "preco": 670, "cupom": "cupons resgatáveis na página espaco-tecnologia da Shopee (sem código)", "posted_at": "2026-12-12T17:04:41.060330-03:00"}, {"produto": "Monitor de Tela Dupla BETTDOW 15,4\" Dobrável 315° Portátil IPS FHD com Suporte", "loja": "Shopee", "preco": 788, "cupom": "cupons resgatáveis na página 12.12 da Shopee (sem código)", "posted_at": "2026-12-12T17:08:04.002678-03:00"}, {"produto": "Headset Gamer Wireless Havit Fuxi-H6 2.4GHz Bluetooth USB-C", "loja": "Amazon", "preco": 170.99, "preco_antigo": 249.0, "posted_at": "2026-12-12T17:18:07.182179-03:00"}, {"produto": "Smart TV TCL QLED 55\" 4K Ultra HD Google TV/HDR", "loja": "Mercado Livre", "preco": 2213.1, "cupom": "57MELI", "posted_at": "2026-12-12T17:33:41.031905-03:00"}, {"produto": "Monitor Gamer Kalkan Fenrir 27\" QHD 2560x1440 144Hz IPS 1ms MPRT KLK00056", "loja": "Amazon", "preco": 946, "preco_antigo": 1194.33, "posted_at": "2026-12-12T17:37:42.101813-03:00"}, {"produto": "Volante Thrustmaster T98 Ferrari 296 GTB Preto (PS5/PS4/PC)", "loja": "Mercado Livre", "preco": 744, "cupom": "OFERTAHOJE", "posted_at": "2026-12-12T18:02:04.292886-03:00"}, {"produto": "Smart TV TCL 65\" QLED 4K P7L Google TV HDR10+ 120Hz VRR (65P7L)", "loja": "Mercado Livre", "preco": 2873, "cupom": "TECHPRACASA", "posted_at": "2026-12-12T18:02:04.292886-03:00"}, {"produto": "Mafia: The Old Country - Mídia Física PS5", "loja": "Amazon", "preco": 188.9, "preco_antigo": 259.9, "posted_at": "2026-12-12T18:04:06.380447-03:00"}, {"produto": "Controle sem fio PlayStation DualShock 4 - Preto (PS4)", "loja": "Amazon", "preco": 199.99, "preco_antigo": 349.9, "posted_at": "2026-12-12T18:04:06.380447-03:00"}, {"produto": "Jogo Elden Ring Nightreign Standard Edition - PS5 (mídia física)", "loja": "Mercado Livre", "preco": 131.99, "cupom": "MELHORESOFERTAS", "posted_at": "2026-12-12T18:14:04.806738-03:00"}, {"produto": "Headset Gamer Xbox Microsoft 8LI-00001 (com fio, preto)", "loja": "Mercado Livre", "preco": 338.7, "preco_antigo": 754.7, "cupom": "MELHORESOFERTAS", "posted_at": "2026-12-12T18:18:13.883976-03:00"}, {"produto": "Water Cooler Cooler Master Elite Liquid 360 ARGB 360mm Branco - ELW-D36M-A21DA-RW", "loja": "Shopee", "preco": 313.41, "preco_antigo": 590, "posted_at": "2026-12-12T18:18:13.883976-03:00"}, {"produto": "Controle Bluetooth GameSir T4 Nova Lite", "loja": "Shopee", "preco": 89.3, "preco_antigo": 113.24, "posted_at": "2026-12-12T18:27:33.343876-03:00"}, {"produto": "Headset Gamer Redragon Cragblade H541, Drivers de 53mm", "loja": "Mercado Livre", "preco": 159.9, "preco_antigo": 189.9, "cupom": "BTMELI", "posted_at": "2026-12-12T18:35:26.371132-03:00"}, {"produto": "Street Fighter 6 - Year 1-2 | Fighters Edition - PS5 (midia fisica)", "loja": "Amazon", "preco": 83.93, "cupom": "GAMES30", "posted_at": "2026-12-12T18:35:26.371132-03:00"}, {"produto": "Street Fighter 30th Anniversary Collection - PS4 (midia fisica)", "loja": "Amazon", "preco": 99.9, "posted_at": "2026-12-12T18:35:26.371132-03:00"}, {"produto": "Jogo Resident Evil 3 Remake - Mídia Física PS5", "loja": "Amazon", "preco": 119.9, "preco_antigo": 149.9, "posted_at": "2026-12-12T18:38:48.484894-03:00"}, {"produto": "Jogo Resident Evil 2 Remake - Mídia Física PS5", "loja": "Amazon", "preco": 119.9, "preco_antigo": 149.9, "posted_at": "2026-12-12T18:38:48.484894-03:00"}, {"produto": "Jogo Resident Evil Village – Gold Edition - Mídia Física PS5", "loja": "Amazon", "preco": 109.9, "preco_antigo": 139.9, "posted_at": "2026-12-12T18:38:48.484894-03:00"}, {"produto": "Headset Astro A10 Gaming Gen 2 com fio", "loja": "Amazon", "preco": 315, "preco_antigo": 499.9, "posted_at": "2026-12-12T19:01:42.610098-03:00"}, {"produto": "Monitor Gamer Philips Evnia 27\" IPS 144Hz 0,5ms Full HD 27M2N3200NF", "loja": "Mercado Livre", "preco": 575, "cupom": "OFERTAHOJE", "posted_at": "2026-12-12T19:04:13.129745-03:00"}, {"produto": "Jogo Final Fantasy XVI, Mídia Física, PS5", "loja": "Amazon", "preco": 152.9, "cupom": "GAMEAWARDS10", "posted_at": "2026-12-12T19:04:13.129745-03:00"}, {"produto": "Microfone Gamer JBL Quantum Stream USB", "loja": "Amazon", "preco": 378, "cupom": null, "posted_at": "2026-12-12T19:04:13.129745-03:00"}, {"produto": "Fonte ATX Gamemax GS600 600W PFC Ativo 80 Plus White", "loja": "Shopee", "preco": 204.24, "cupom": null, "posted_at": "2026-12-12T19:04:13.129745-03:00"}, {"produto": "The Legend of Zelda: Ocarina of Time – Nintendo Switch 2 (Capa Padrão)", "loja": "Amazon", "preco": 374.0, "preco_antigo": 439.0, "cupom": "cupom 10% no anuncio", "posted_at": "2026-12-12T19:05:36.257735-03:00"}, {"produto": "Monitor Gamer Duex Ultra Flick 27\" ELED IPS Quad HD 180Hz 0.5ms DXMOPRO270", "loja": "Shopee", "preco": 836, "cupom": "cupons resgatáveis na página de cupons da Shopee (sem código)", "posted_at": "2026-12-12T19:15:53.820152-03:00"}, {"produto": "SAROS™ Edição Standard - PlayStation 5", "loja": "Amazon", "preco": 127.92, "preco_antigo": 399.9, "cupom": "SONYGAMES20", "posted_at": "2026-12-12T19:20:00.593966-03:00"}, {"produto": "Bundle Marvel's Spider-Man 2 + Miles Morales - PlayStation 5", "loja": "Amazon", "preco": 223.62, "cupom": null, "posted_at": "2026-12-12T19:29:47.117314-03:00"}, {"produto": "Kit com 3 Ventoinhas Gamer Magneto Pro, ARGB 5V, Controle Remoto/Placa-Mãe, Preto", "loja": "Amazon", "preco": 185.0, "cupom": null, "posted_at": "2026-12-12T19:45:06.155510-03:00"}, {"produto": "Delux M900pro Mouse Gamer Sem Fio 8000Hz PAW3395 com Dock Preto", "loja": "Mercado Livre", "preco": 287.1, "cupom": "OFERTAHOJE", "posted_at": "2026-12-12T19:50:35.077332-03:00"}, {"produto": "Teclado Mecânico Gamer Husky Prince 60% RGB, Switch Huano Brown, HotSwap, ABNT, Preto (HTG100PTMA)", "loja": "Shopee", "preco": 75, "cupom": "cupons resgatáveis na página de cupons da Shopee (sem código)", "posted_at": "2026-12-12T20:05:32.462645-03:00"}, {"produto": "Placa de Vídeo Gigabyte AMD Radeon RX 9050 Gaming OC, 8GB GDDR6", "loja": "Shopee", "preco": 1811.48, "cupom": "cupom de R$ 100 OFF resgatável na página de cupons da Shopee (sem código)", "posted_at": "2026-12-12T20:10:06.842103-03:00"}, {"produto": "Fonte ATX Gamemax GS600 600W PFC Ativo 80 Plus White", "loja": "Shopee", "preco": 185.0, "cupom": "cupons resgatáveis na página de cupons da Shopee (sem código)", "posted_at": "2026-12-12T20:15:17.849954-03:00"}, {"produto": "Monitor Gamer AOC AGON CS2 25\" 310Hz 0.3ms HDR400 IPS CS25G", "loja": "Shopee", "preco": 1241.08, "cupom": "cupom de R$ 100 OFF resgatável na página de cupons da Shopee (sem código)", "posted_at": "2026-12-12T20:15:17.849954-03:00"}, {"produto": "Metal Gear Solid: Master Collection Vol. 2 - PS5 (mídia física)", "loja": "Shopee", "preco": 266.32, "cupom": null, "posted_at": "2026-12-12T20:16:11.449899-03:00"}, {"produto": "Metal Gear Solid Delta: Snake Eater - PS5 (mídia física)", "loja": "Shopee", "preco": 266.32, "cupom": null, "posted_at": "2026-12-12T20:16:13.078295-03:00"}, {"produto": "Crimson Desert - PS5 (mídia física)", "loja": "Shopee", "preco": 275.5, "cupom": null, "posted_at": "2026-12-12T20:16:14.459736-03:00"}, {"produto": "Control Resonant - PS5 (mídia física)", "loja": "Shopee", "preco": 325.95, "cupom": null, "posted_at": "2026-12-12T20:16:15.861130-03:00"}, {"produto": "Onimusha: Way of the Sword - PS5 (mídia física)", "loja": "Mercado Livre", "preco": 316.11, "cupom": null, "posted_at": "2026-12-12T20:16:17.343225-03:00"}, {"produto": "Metaphor: ReFantazio - PS5 (mídia física)", "loja": "Mercado Livre", "preco": 156.94, "cupom": null, "posted_at": "2026-12-12T20:16:18.840586-03:00"}, {"produto": "Assassin's Creed Black Flag Resynced - PS5 (mídia física)", "loja": "Mercado Livre", "preco": 260.37, "cupom": null, "posted_at": "2026-12-12T20:16:20.436283-03:00"}, {"produto": "Estojo de Transporte Nintendo Switch 2 (EVA rígido, 12 slots)", "loja": "Mercado Livre", "preco": 58.17, "cupom": null, "posted_at": "2026-12-12T20:16:21.819292-03:00"}, {"produto": "Headset Gamer HAVIT H2232d", "loja": "Shopee", "preco": 113.0, "cupom": null, "posted_at": "2026-12-12T20:16:23.192953-03:00"}, {"produto": "Suporte para Controle PS5/Xbox GTA VI", "loja": "Shopee", "preco": 19.89, "cupom": null, "posted_at": "2026-12-12T20:16:24.557175-03:00"}, {"produto": "Processador AMD Ryzen 5 7600X, 4.7GHz (5.3GHz Max Turbo), Cache 38MB, 6 Núcleos, 12 Threads, AM5, Com Vídeo Integrado", "loja": "Shopee", "preco": 937.0, "posted_at": "2026-12-12T20:20:45.789356-03:00"}, {"produto": "Smart TV Toshiba QLED 4K 55\" 55M450SS, Painel Antirreflexo, Processador de AI ZR, Modo Game", "loja": "Shopee", "preco": 2007.0, "posted_at": "2026-12-12T20:20:45.789356-03:00"}, {"produto": "Processador Intel Core i5-11400 11ª Geração 6 núcleos/12 threads LGA 1200", "loja": "Shopee", "preco": 725, "cupom": "cupons resgatáveis na página 12.12 da Shopee (sem código)", "posted_at": "2026-12-12T20:25:07.278681-03:00"}, {"produto": "Monitor Gamer MSI MAG 255F E20, 24.5'', Full HD, 200Hz, 0.5ms - 9S6-3BC21M-046", "loja": "Shopee", "preco": 683, "cupom": "cupons resgatáveis na página da Shopee (sem código)", "posted_at": "2026-12-12T20:30:03.543365-03:00"}, {"produto": "Water Cooler Cooler Master Elite Liquid 360 ARGB 360mm Branco - ELW-D36M-A21DA-RW", "loja": "Shopee", "preco": 284.91, "preco_antigo": 590, "cupom": "cupons resgatáveis na página de cupons da Shopee (sem código)", "posted_at": "2026-12-12T20:32:13.773346-03:00"}, {"produto": "Console Nintendo Switch 2 - Modelo Internacional", "loja": "Amazon", "preco": 3590.14, "preco_antigo": 3779.09, "posted_at": "2026-12-12T20:41:50.770633-03:00"}, {"produto": "Cadeira Gamer Mancer Harpy SL, Black Edition, MCR-HRPSL-BKED", "loja": "Shopee", "preco": 662, "cupom": "cupons resgatáveis na página da Shopee (sem código)", "posted_at": "2026-12-12T20:50:49.538504-03:00"}, {"produto": "Gabinete Gamer TGT Gladiator, Rainbow, Mid-Tower, Lateral de Vidro, Com 2 Fans, Preto - TGT-GLD-BK", "loja": "Shopee", "preco": 133, "cupom": "cupons resgatáveis na página da Shopee (sem código)", "posted_at": "2026-12-12T20:55:05.669050-03:00"}, {"produto": "Monitor Gamer HQ Ultra 32\" Curvo, QHD 2560x1440, 180Hz, 1ms, FreeSync - HQ32C180", "loja": "Shopee", "preco": 919, "cupom": "cupons resgatáveis na página da Shopee (sem código)", "posted_at": "2026-12-12T21:23:01.962532-03:00"}, {"produto": "Roteador Wi-Fi 6 Tenda AX12 Pro AX3000 Dual Band Gigabit", "loja": "Amazon", "preco": 130, "cupom": "PRIMEELETRO", "posted_at": "2026-12-12T21:58:41.395482-03:00"}, {"produto": "Monitor LG UltraWide 29\" IPS Full HD 100Hz HDR10", "loja": "Shopee", "preco": 827, "cupom": null, "posted_at": "2026-12-12T21:58:41.395482-03:00"}, {"produto": "Monitor Gamer Curvo Haiz 32\" VA QHD 180Hz 1ms FreeSync R1500", "loja": "Shopee", "preco": 809, "cupom": null, "posted_at": "2026-12-12T21:58:41.395482-03:00"}, {"produto": "Smart TV Hisense 43\" Full HD DLED Vidaa Wi-Fi Bluetooth HDR10 43A4NVV Bivolt", "loja": "Shopee", "preco": 1103, "cupom": "cupons resgatáveis na página espaco-tecnologia da Shopee (sem código)", "posted_at": "2026-12-12T22:07:41.267211-03:00"}, {"produto": "Teclado Mecânico Redragon Dark Avenger Preto, Iluminação Rainbow, Switch Marrom K568R", "loja": "Amazon", "preco": 144.4, "cupom": null, "posted_at": "2026-12-12T22:23:39.007325-03:00"}, {"produto": "Monitor Samsung 34\" ViewFinity S5 UWQHD VA HDR10 5ms 100Hz FreeSync DisplayPort LS34C500GALMZD", "loja": "Shopee", "preco": 1213, "cupom": "cupons resgatáveis na Shopee (sem código)", "posted_at": "2026-12-12T22:53:58.028284-03:00"}, {"produto": "Processador AMD Ryzen 5 7600X3D, 4.1GHz (4.7GHz Max Turbo), Cache 96MB, 6 Núcleos, 12 Threads, AM5", "loja": "Shopee", "preco": 1435, "cupom": "1212D4SH0", "posted_at": "2026-12-13T00:23:59.909418-03:00"}, {"produto": "Console Nintendo Switch + Super Mario Bros. Wonder + 3 Meses de Assinatura Nintendo Switch Online", "loja": "Shopee", "preco": 1363, "cupom": "1212D4SH0", "posted_at": "2026-12-13T00:23:59.909418-03:00"}, {"produto": "Smart TV HQ 43\" Full HD tela sem bordas Android 11 design Slim HQS43NKHM", "loja": "Shopee", "preco": 1115, "cupom": "1212D4SH0", "posted_at": "2026-12-13T00:23:59.909418-03:00"}, {"produto": "Processador AMD Ryzen 7 5700X 3.4GHz (4.6GHz Max Turbo) novo sem caixa box/cooler", "loja": "Shopee", "preco": 943.0, "cupom": "1212D4SH0", "posted_at": "2026-12-13T02:24:07.910894-03:00"}, {"produto": "Smart TV LG 43\" Nano 4K UHD ThinQ AI 43UN85CBPSA", "loja": "Shopee", "preco": 1581.48, "cupom": "1212D4SH0", "posted_at": "2026-12-13T02:24:07.910894-03:00"}, {"produto": "Console Nintendo Switch + Super Mario Bros. Wonder + 3 Meses de Assinatura Nintendo Switch Online", "loja": "Shopee", "preco": 1287, "cupom": "NASH0COMPENSAF", "posted_at": "2026-12-13T02:29:06.480542-03:00"}, {"produto": "Metal Gear Solid: Master Collection Vol. 1 - PS5 (mídia física)", "loja": "Shopee", "preco": 234.07, "cupom": "preço no Pix com cupom (card Shopee)", "posted_at": "2026-12-13T11:11:35+00:00"}, {"produto": "Metaphor: ReFantazio - PS5 (mídia física)", "loja": "Shopee", "preco": 199.98, "cupom": null, "posted_at": "2026-12-13T11:11:35+00:00"}, {"produto": "Monitor Gamer Kalkan Fenrir 27\" QHD 2560x1440 144Hz IPS", "loja": "Shopee", "preco": 895, "cupom": "cupons resgatáveis na página espaco-tecnologia da Shopee (sem código)", "posted_at": "2026-12-13T09:22:55-03:00"}, {"produto": "Notebook Positivo Vision N15M Intel N100 Linux 8GB RAM 128GB SSD Wi-Fi 6 tela 15,6\" Full HD IPS", "loja": "Shopee", "preco": 1861, "cupom": "cupons resgatáveis na página espaco-tecnologia da Shopee (sem código)", "posted_at": "2026-12-13T09:22:58-03:00"}, {"produto": "Memória RAM para Notebook Kingston Fury Impact KF426S15IB 8GB DDR4 SODIMM 2666MHz", "loja": "Mercado Livre", "preco": 287.14, "cupom": "VANTAGEMHOJE", "posted_at": "2026-12-13T10:12:33-03:00"}, {"produto": "Watercooler Redragon Gamerstorm LE360 RD ARGB Preto 360mm", "loja": "Mercado Livre", "preco": 299, "cupom": "W9MELI", "posted_at": "2026-12-13T10:12:33-03:00"}, {"produto": "Shadow Labyrinth - PS5 (mídia física)", "loja": "Mercado Livre", "preco": 96.97, "preco_antigo": 253.03, "posted_at": "2026-12-13T10:42:20-03:00"}, {"produto": "Placa de Vídeo Gamer Ninja NVIDIA GeForce RTX 2060 Super Ronin, 8GB, GDDR6, Ray Tracing, 256 Bits", "loja": "Shopee", "preco": 1554, "posted_at": "2026-12-13T11:07:04-03:00"}, {"produto": "Headset Gamer HyperX Cloud Stinger 2 Core PC Preto", "loja": "Amazon", "preco": 199, "posted_at": "2026-12-13T11:21:35-03:00"}, {"produto": "Mouse Pad Gamer Titorion Control Profissional Preto Hexágono 49x42", "loja": "Amazon", "preco": 52, "posted_at": "2026-12-13T11:54:19-03:00"}, {"produto": "Gabinete Gamer Redragon Eternal CA-612BR Preto e Vermelho (sem fans)", "loja": "Amazon", "preco": 385.85, "posted_at": "2026-12-13T12:24:02-03:00"}, {"produto": "Notebook VAIO FE16 AMD Ryzen 5 5625U 16GB 512GB Linux 16\" VJFE69F11X-B0711H", "loja": "Shopee", "preco": 3101.0, "posted_at": "2026-12-13T12:54:35.019495-03:00"}, {"produto": "007 First Light - Specialist Edition (Exclusivo Amazon) - PS5", "loja": "Amazon", "preco": 179.91, "preco_antigo": 299.9, "cupom": "cupom de 10% na pagina", "posted_at": "2026-12-13T13:04:37-03:00"}, {"produto": "Controles Nintendo Switch 2 Joy-Con 2 Azul Claro e Vermelho Claro (par)", "loja": "Shopee", "preco": 425.51, "cupom": "70OFFN01212", "posted_at": "2026-12-13T13:09:15.800141-03:00"}, {"produto": "Notebook Lenovo Slim 3 Ryzen 7 15.3\" 512GB SSD 8GB Linux + 20 Livros", "loja": "Shopee", "preco": 3062, "cupom": "cupons resgatáveis na página de tecnologia da Shopee (sem código)", "posted_at": "2026-12-13T13:09:17.754406-03:00"}, {"produto": "Monitor Gamer Philips 24\" Evnia IPS 144Hz 0,5ms Full HD", "loja": "Shopee", "preco": 466.36, "preco_antigo": 1058.3, "cupom": "70OFFN01212", "posted_at": "2026-12-13T13:36:36.732181-03:00"}, {"produto": "Water Cooler Cooler Master Elite Liquid 360 ARGB 360mm Branco", "loja": "Shopee", "preco": 275, "preco_antigo": 590, "cupom": "70OFFN01212", "posted_at": "2026-12-13T13:36:39.311220-03:00"}, {"produto": "Monitor LG UltraWide 29\" IPS Full HD 100Hz HDR10", "loja": "Shopee", "preco": 770, "cupom": "70OFFN01212", "posted_at": "2026-12-13T13:55:30.169044-03:00"}, {"produto": "Controle Sem Fio Xbox - Shock Blue", "loja": "Shopee", "preco": 275, "cupom": "70OFFN01212", "posted_at": "2026-12-13T16:58:56.914869+00:00"}, {"produto": "Water Cooler MSI MAG Coreliquid A12 ARGB 360mm Intel/AMD", "loja": "Shopee", "preco": 271, "cupom": "70OFFN01212", "posted_at": "2026-12-13T16:58:56.914869+00:00"}, {"produto": "Smart TV LG 55\" 4K UHD NANO AI 55UN85CBPSA.BWZ", "loja": "Amazon", "preco": 2198.99, "posted_at": "2026-12-13T14:10:16-03:00"}, {"produto": "Smart TV Hisense HI-QLED 4K 50\" com Processador AI, Dolby Atmos e Alexa - 50Q6QVV", "loja": "Mercado Livre", "preco": 1889, "cupom": "MELIS0", "posted_at": "2026-12-13T15:18:52.480329-03:00"}, {"produto": "Smart TV LG NANO UHD AI 4K 43\" NU850 2026 HDR10 Xbox webOS 26 - 43NU850BPSA", "loja": "Mercado Livre", "preco": 1709, "cupom": "MELIS0", "posted_at": "2026-12-13T15:18:55.409864-03:00"}, {"produto": "Jogo Kingdom Hearts: Collection [I-III], PS5", "loja": "Amazon", "preco": 209.93, "cupom": "GAMES30", "posted_at": "2026-12-13T15:40:00-03:00"}, {"produto": "Jogo Ghost of Yōtei Complete Edition, Mídia Física, PS5", "loja": "Amazon", "preco": 219.12, "cupom": "SONYGAMES20", "posted_at": "2026-12-13T15:40:00-03:00"}, {"produto": "Jogo The Last of Us Part II Remastered, Mídia Física, PS5", "loja": "Amazon", "preco": 116.72, "cupom": "SONYGAMES20", "posted_at": "2026-12-13T15:40:00-03:00"}, {"produto": "Jogo The Last Of Us Part I, Mídia Física, PS5", "loja": "Amazon", "preco": 124.72, "cupom": "SONYGAMES20", "posted_at": "2026-12-13T15:40:00-03:00"}, {"produto": "Stage Tour + Kramer Wireless Guitar Bundle PS5 Midia Fisica", "loja": "Mercado Livre", "preco": 1665.92, "preco_antigo": 1875, "cupom": "MELIS0", "posted_at": "2026-12-13T15:42:31.299173-03:00"}, {"produto": "Coleção NIOH – PS5 (mídia física)", "loja": "Amazon", "preco": 86.74, "preco_antigo": 108.43, "cupom": "SONYGAMES20", "posted_at": "2026-12-13T15:45:28-03:00"}, {"produto": "Controle sem fio PlayStation DualShock 4 - Preto", "loja": "Amazon", "preco": 199.99, "cupom": null, "posted_at": "2026-12-13T15:51:45.593815-03:00"}, {"produto": "Monitor Samsung Odyssey 27\" 3D, Sem Óculos, 4K, 165Hz - Prata", "loja": "Mercado Livre", "preco": 5319.05, "cupom": "MELIS0", "posted_at": "2026-12-13T15:52:03.395596-03:00"}, {"produto": "Monitor LG UltraWide Curvo 34\" WQHD 2K 144Hz 34U620B", "loja": "Mercado Livre", "preco": 1576.05, "preco_antigo": 1859, "cupom": "MELIS0", "posted_at": "2026-12-13T15:56:41.252935-03:00"}, {"produto": "Monitor LG UltraWide Curvo 34 144Hz 2K WQHD 34U620B", "loja": "Mercado Livre", "preco": 1576.05, "preco_antigo": 1859, "cupom": "MELIS0", "posted_at": "2026-12-13T15:58:51-03:00"}, {"produto": "Controle sem fio PlayStation DualShock 4 - Preto", "loja": "Amazon", "preco": 179.99, "preco_antigo": 349.9, "cupom": "CHEGUEI20", "posted_at": "2026-12-13T16:07:00-03:00"}, {"produto": "Death Stranding Versão do Diretor – PlayStation 5", "loja": "Amazon", "preco": 98, "preco_antigo": 189, "posted_at": "2026-12-13T18:17:33-03:00"}, {"produto": "Monitor Samsung 34\" ViewFinity S5 UWQHD VA HDR10 5ms 100Hz FreeSync DisplayPort LS34C500GALMZD", "loja": "Mercado Livre", "preco": 1174, "cupom": "NKMELI", "posted_at": "2026-12-13T19:11:58.407388-03:00"}, {"produto": "Monitor Gamer AOC Série B30 21,5\" Full HD 120Hz 1ms 22B30HM23", "loja": "Mercado Livre", "preco": 341, "cupom": "RNMELI", "posted_at": "2026-12-13T19:17:26.234572-03:00"}, {"produto": "Monitor Gamer Curvo Samsung Odyssey G5 34\" Ultrawide WQHD 165Hz 1ms", "loja": "Mercado Livre", "preco": 1428, "cupom": "NKMELI", "posted_at": "2026-12-13T19:17:27.722298-03:00"}, {"produto": "Monitor Gamer AOC Hero 27\" QHD 1440p 155Hz 1ms Q27G2", "loja": "Mercado Livre", "preco": 950.46, "cupom": "NKMELI", "posted_at": "2026-12-13T19:25:00-03:00"}, {"produto": "Monitor Gamer Philips Evnia 27\" IPS 144Hz 0,5ms Full HD 27M2N3200NF", "loja": "Mercado Livre", "preco": 545.3, "cupom": "RNMELI", "posted_at": "2026-12-13T19:25:00-03:00"}, {"produto": "Smart TV PRO LG 50'' 4K Ultra HD AI 50UN85C", "loja": "Mercado Livre", "preco": 1966, "cupom": "NKMELI", "posted_at": "2026-12-13T19:26:00-03:00"}];
+var COUPONS = [{"code": "MELILCMAIS", "store": "mercado_livre", "discount": "15% OFF", "min_spend_brl": 199.0, "cap_brl": 60.0, "expiry": null, "eligibility": "Meli+", "posted_at": "2026-12-11T00:05:00-03:00", "status": "ativo"}, {"code": "MELIKB", "store": "mercado_livre", "discount": "25% OFF", "min_spend_brl": 119.0, "cap_brl": 40.0, "expiry": null, "eligibility": null, "posted_at": "2026-12-11T00:05:00-03:00", "status": "ativo"}, {"code": "APROVEITAHJ", "store": "mercado_livre", "discount": "10% OFF", "min_spend_brl": 199.0, "cap_brl": 100.0, "expiry": "2026-12-11", "eligibility": "produtos selecionados", "posted_at": "2026-12-11T08:17:00-03:00", "status": "expirado"}, {"code": "TECHMELIHJ", "store": "mercado_livre", "discount": "10% OFF", "min_spend_brl": 199.0, "cap_brl": 200.0, "expiry": "2026-12-11", "eligibility": "Tech selecionados", "posted_at": "2026-12-11T08:17:00-03:00", "status": "expirado"}, {"code": "CHEGUEIML30", "store": "mercado_livre", "discount": "30% OFF", "min_spend_brl": null, "cap_brl": 500.0, "expiry": "2026-12-11", "eligibility": "produtos selecionados", "posted_at": "2026-12-11T08:17:00-03:00", "status": "expirado"}, {"code": "SELECAODEOFERTAS", "store": "mercado_livre", "discount": "30% OFF", "min_spend_brl": null, "cap_brl": 500.0, "expiry": "2026-12-11", "eligibility": "produtos selecionados", "posted_at": "2026-12-11T08:17:00-03:00", "status": "expirado"}, {"code": "MELIGARANTE35", "store": "mercado_livre", "discount": "35% OFF", "min_spend_brl": null, "cap_brl": 500.0, "expiry": "2026-12-11", "eligibility": "produtos selecionados", "posted_at": "2026-12-11T08:17:00-03:00", "status": "expirado"}, {"code": "MAISOFERTAS35", "store": "mercado_livre", "discount": "35% OFF", "min_spend_brl": null, "cap_brl": 500.0, "expiry": "2026-12-11", "eligibility": "produtos selecionados", "posted_at": "2026-12-11T08:17:00-03:00", "status": "expirado"}, {"code": "CUP0M1212SH0PEE", "store": "shopee", "discount": "R$ 20 OFF", "min_spend_brl": 60.0, "cap_brl": 20.0, "expiry": null, "eligibility": null, "posted_at": "2026-12-11T08:17:00-03:00", "status": "ativo"}, {"code": null, "store": "shopee", "discount": "R$ 20 OFF", "min_spend_brl": 69.0, "cap_brl": 20.0, "expiry": null, "eligibility": "cartão de crédito Nubank; resgatar agora e usar em 12/12", "posted_at": "2026-12-11T08:17:00-03:00", "status": "ativo"}, {"code": "X0MELI", "store": "mercado_livre", "discount": "R$ 20 OFF", "min_spend_brl": 199.0, "cap_brl": 20.0, "expiry": null, "eligibility": "todo o site (segundo fontes)", "posted_at": "2026-12-11T20:07:00-03:00", "status": "ativo"}, {"code": "FRMELI", "store": "mercado_livre", "discount": "R$ 60 OFF", "min_spend_brl": 399.0, "cap_brl": 60.0, "expiry": null, "eligibility": "todo o site (segundo fontes)", "posted_at": "2026-12-11T20:07:00-03:00", "status": "ativo"}, {"code": "F8MELI", "store": "mercado_livre", "discount": "R$ 180 OFF", "min_spend_brl": 1199.0, "cap_brl": 180.0, "expiry": null, "eligibility": "todo o site (segundo fontes)", "posted_at": "2026-12-11T20:07:00-03:00", "status": "ativo"}, {"code": "GAMESELLER11", "store": "mercado_livre", "discount": "20% OFF", "min_spend_brl": 79.0, "cap_brl": 150.0, "expiry": null, "eligibility": "produtos selecionados / Entregas Full", "posted_at": "2026-12-11T20:07:00-03:00", "status": "ativo"}, {"code": "PRECOREDUZIDO", "store": "mercado_livre", "discount": "30% OFF", "min_spend_brl": 1.0, "cap_brl": 500.0, "expiry": null, "eligibility": "produtos selecionados", "posted_at": "2026-12-11T20:07:00-03:00", "status": "ativo"}, {"code": "DESCONTODAHORA", "store": "mercado_livre", "discount": "25% OFF", "min_spend_brl": 1.0, "cap_brl": 500.0, "expiry": null, "eligibility": "produtos selecionados", "posted_at": "2026-12-11T20:07:00-03:00", "status": "ativo"}, {"code": "12124M4NHASH0", "store": "shopee", "discount": "R$ 50 OFF", "min_spend_brl": 120.0, "cap_brl": 50.0, "expiry": null, "eligibility": null, "posted_at": "2026-12-11T20:07:00-03:00", "status": "ativo"}, {"code": "CH3G4ND01212", "store": "shopee", "discount": "R$ 20 OFF", "min_spend_brl": 60.0, "cap_brl": 20.0, "expiry": null, "eligibility": null, "posted_at": "2026-12-11T20:07:00-03:00", "status": "ativo"}, {"code": "MELHORESPRECOS", "store": "mercado_livre", "discount": "R$ 300 OFF", "min_spend_brl": 2699.0, "cap_brl": 300.0, "expiry": "2026-12-11", "eligibility": "Tech e Eletrônicos selecionados; válido só em 11/12", "posted_at": "2026-12-11T20:24:00-03:00", "status": "expirado"}, {"code": "MELIMAIS", "store": "mercado_livre", "discount": "R$ 100 OFF", "min_spend_brl": 799.0, "cap_brl": 100.0, "expiry": "2026-12-11", "eligibility": "exclusivo Meli+; válido só em 11/12", "posted_at": "2026-12-11T20:24:00-03:00", "status": "expirado"}, {"code": "SUPERPROMO35", "store": "mercado_livre", "discount": "35% OFF", "min_spend_brl": 1.0, "cap_brl": 500.0, "expiry": "2026-12-23", "eligibility": "produtos selecionados", "posted_at": "2026-12-11T20:24:00-03:00", "status": "ativo"}, {"code": "AMOMELI30", "store": "mercado_livre", "discount": "30% OFF", "min_spend_brl": null, "cap_brl": 500.0, "expiry": null, "eligibility": "produtos selecionados", "posted_at": "2026-12-12T00:22:00-03:00", "status": "ativo"}, {"code": "PROMONOML30", "store": "mercado_livre", "discount": "30% OFF", "min_spend_brl": null, "cap_brl": 500.0, "expiry": "2026-12-20", "eligibility": "produtos selecionados", "posted_at": "2026-12-12T00:22:00-03:00", "status": "ativo"}, {"code": "BOMDEMAIS25", "store": "mercado_livre", "discount": "25% OFF", "min_spend_brl": null, "cap_brl": 500.0, "expiry": null, "eligibility": "produtos selecionados", "posted_at": "2026-12-12T00:22:00-03:00", "status": "ativo"}, {"code": "CORREPROAPP25", "store": "mercado_livre", "discount": "25% OFF", "min_spend_brl": null, "cap_brl": 500.0, "expiry": null, "eligibility": "produtos selecionados", "posted_at": "2026-12-12T00:22:00-03:00", "status": "ativo"}, {"code": "QUEROPROMOS22", "store": "mercado_livre", "discount": "22% OFF", "min_spend_brl": null, "cap_brl": 500.0, "expiry": null, "eligibility": "produtos selecionados", "posted_at": "2026-12-12T00:22:00-03:00", "status": "ativo"}, {"code": "OQMELI", "store": "mercado_livre", "discount": "25% OFF", "min_spend_brl": 219.0, "cap_brl": 70.0, "expiry": null, "eligibility": "todo o site (segundo fontes)", "posted_at": "2026-12-12T08:08:00-03:00", "status": "ativo"}, {"code": "7NMELI", "store": "mercado_livre", "discount": "30% OFF", "min_spend_brl": 119.0, "cap_brl": 70.0, "expiry": null, "eligibility": "Entregas Full", "posted_at": "2026-12-12T08:08:00-03:00", "status": "ativo"}, {"code": "CSMELI", "store": "mercado_livre", "discount": "30% OFF", "min_spend_brl": 119.0, "cap_brl": 60.0, "expiry": null, "eligibility": "Lojas Oficiais", "posted_at": "2026-12-12T08:08:00-03:00", "status": "ativo"}, {"code": "TTMELI", "store": "mercado_livre", "discount": "30% OFF", "min_spend_brl": 399.0, "cap_brl": 170.0, "expiry": null, "eligibility": "produtos selecionados", "posted_at": "2026-12-12T08:08:00-03:00", "status": "ativo"}, {"code": "RBMELI", "store": "mercado_livre", "discount": "R$ 120 OFF", "min_spend_brl": 599.0, "cap_brl": 120.0, "expiry": null, "eligibility": "produtos selecionados", "posted_at": "2026-12-12T08:08:00-03:00", "status": "ativo"}, {"code": "1212D4SH0", "store": "shopee", "discount": "R$ 200 OFF", "min_spend_brl": 1200.0, "cap_brl": 200.0, "expiry": null, "eligibility": null, "posted_at": "2026-12-12T08:08:00-03:00", "status": "ativo"}, {"code": "SEUNATAL", "store": "amazon", "discount": "40% OFF", "min_spend_brl": null, "cap_brl": null, "expiry": null, "eligibility": "itens selecionados, so no app", "posted_at": "2026-12-12T08:08:00-03:00", "status": "ativo"}, {"code": "SEMPREOFF", "store": "mercado_livre", "discount": "15% OFF", "min_spend_brl": 149.0, "cap_brl": 150.0, "expiry": null, "eligibility": "produtos selecionados", "posted_at": "2026-12-12T08:22:00-03:00", "status": "ativo"}, {"code": "OFFAQUIHOJE", "store": "mercado_livre", "discount": "10% OFF", "min_spend_brl": 199.0, "cap_brl": 200.0, "expiry": "2026-12-12", "eligibility": "produtos elegiveis; valido somente em 12.12, enquanto durarem os estoques", "posted_at": "2026-12-12T10:22:00-03:00", "status": "expirado"}, {"code": "F3ST4D3PR3C0", "store": "shopee", "discount": "R$ 20 OFF", "min_spend_brl": 99.0, "cap_brl": 20.0, "expiry": null, "eligibility": null, "posted_at": "2026-12-12T10:35:17.857364-03:00", "status": "ativo"}, {"code": "OFERTAHOJE", "store": "mercado_livre", "discount": "10% OFF", "min_spend_brl": 199.0, "cap_brl": 200.0, "expiry": "2026-12-12", "eligibility": "Tecnologia; valido somente em 12.12 segundo fontes", "posted_at": "2026-12-12T11:25:00-03:00", "status": "expirado"}, {"code": "GARANTENOML", "store": "mercado_livre", "discount": "20% OFF", "min_spend_brl": null, "cap_brl": 60.0, "expiry": "2026-12-12", "eligibility": "produtos elegiveis", "posted_at": "2026-12-12T12:04:59.292226-03:00", "status": "expirado"}, {"code": "MEL10NK", "store": "mercado_livre", "discount": "25% OFF", "min_spend_brl": 299.0, "cap_brl": 80.0, "expiry": null, "eligibility": "itens selecionados (Projeto Verao)", "posted_at": "2026-12-12T13:13:45.994620-03:00", "status": "ativo"}, {"code": "GAMESELLER12", "store": "mercado_livre", "discount": "20% OFF", "min_spend_brl": 79.0, "cap_brl": 150.0, "expiry": null, "eligibility": "multiplas categorias / itens selecionados", "posted_at": "2026-12-12T13:13:45.994620-03:00", "status": "ativo"}, {"code": "70OFFN01212", "store": "shopee", "discount": "R$ 70 OFF (inferido do padrao dos anuncios)", "min_spend_brl": null, "cap_brl": 70.0, "expiry": null, "eligibility": null, "posted_at": "2026-12-12T13:13:45.994620-03:00", "status": "ativo"}, {"code": "TECHPRACASA", "store": "mercado_livre", "discount": "R$ 300 OFF", "min_spend_brl": 2799.0, "cap_brl": 300.0, "expiry": "2026-12-12", "eligibility": "Tech e Eletronicos selecionados", "posted_at": "2026-12-12T14:11:24.383163-03:00", "status": "expirado"}, {"code": "XQMELIMAIS", "store": "mercado_livre", "discount": "20% OFF", "min_spend_brl": 249.0, "cap_brl": 80.0, "expiry": null, "eligibility": "exclusivo Meli+", "posted_at": "2026-12-12T14:37:29.688021-03:00", "status": "ativo"}, {"code": "MELIHOJE", "store": "mercado_livre", "discount": "8% OFF", "min_spend_brl": 199.0, "cap_brl": 100.0, "expiry": "2026-12-12", "eligibility": "Tecnologia; valido somente em 12.12 segundo fontes", "posted_at": "2026-12-12T15:16:54.793575-03:00", "status": "expirado"}, {"code": "TQMELI1", "store": "mercado_livre", "discount": "20% OFF", "min_spend_brl": 119.0, "cap_brl": 25.0, "expiry": null, "eligibility": "itens selecionados", "posted_at": "2026-12-12T15:16:54.793575-03:00", "status": "ativo"}, {"code": "MELHORESOFERTAS", "store": "mercado_livre", "discount": "12% OFF", "min_spend_brl": 129.0, "cap_brl": 80.0, "expiry": "2026-12-12", "eligibility": "itens selecionados; valido somente em 12.12 ate 23h59 ou ate 1000 cupons", "posted_at": "2026-12-12T16:22:40.333078-03:00", "status": "expirado"}, {"code": "ECONOMIZE", "store": "mercado_livre", "discount": "30% OFF", "min_spend_brl": 1.0, "cap_brl": 500.0, "expiry": "2026-12-24", "eligibility": "itens elegiveis (Esportes, Saude e mais); ate 1000 cupons", "posted_at": "2026-12-12T17:06:21.032788-03:00", "status": "ativo"}, {"code": "D4MELI", "store": "mercado_livre", "discount": "R$ 150 OFF", "min_spend_brl": 1009, "cap_brl": 150, "expiry": null, "eligibility": "produtos selecionados", "posted_at": "2026-12-12T19:59:36.124464-03:00", "status": "ativo"}, {"code": "CCMELI", "store": "mercado_livre", "discount": "R$ 90 OFF", "min_spend_brl": 599, "cap_brl": 90, "expiry": null, "eligibility": "produtos selecionados", "posted_at": "2026-12-12T19:59:36.124464-03:00", "status": "ativo"}, {"code": "KSMELI", "store": "mercado_livre", "discount": "R$ 50 OFF", "min_spend_brl": 399, "cap_brl": 50, "expiry": null, "eligibility": "produtos selecionados", "posted_at": "2026-12-12T19:59:36.124464-03:00", "status": "ativo"}, {"code": "MELIWD", "store": "mercado_livre", "discount": "R$ 20 OFF", "min_spend_brl": 159, "cap_brl": 20, "expiry": null, "eligibility": "produtos selecionados", "posted_at": "2026-12-12T19:59:36.124464-03:00", "status": "ativo"}, {"code": "C0M3C0U01212", "store": "shopee", "discount": "R$ 35 OFF", "min_spend_brl": 170, "cap_brl": 35, "expiry": "2026-12-12", "eligibility": null, "posted_at": "2026-12-12T19:59:36.124464-03:00", "status": "expirado"}, {"code": "3C0N0M1Z4R20", "store": "shopee", "discount": "R$ 20 OFF", "min_spend_brl": 99, "cap_brl": 20, "expiry": null, "eligibility": null, "posted_at": "2026-12-12T19:59:36.124464-03:00", "status": "ativo"}, {"code": "GAMES30", "store": "amazon", "discount": "30% OFF", "min_spend_brl": null, "cap_brl": null, "expiry": "2026-12-12", "eligibility": "jogos selecionados; 12.12 so hoje segundo GameBlast", "posted_at": "2026-12-12T19:59:36.124464-03:00", "status": "expirado"}, {"code": "GAMES20", "store": "amazon", "discount": "20% OFF", "min_spend_brl": null, "cap_brl": null, "expiry": "2026-12-12", "eligibility": "jogos selecionados; 12.12 so hoje segundo GameBlast", "posted_at": "2026-12-12T19:59:36.124464-03:00", "status": "expirado"}, {"code": "SONYGAMES20", "store": "amazon", "discount": "20% OFF", "min_spend_brl": null, "cap_brl": null, "expiry": "2026-12-12", "eligibility": "jogos PS4/PS5 selecionados; 12.12 so hoje segundo GameBlast", "posted_at": "2026-12-12T19:59:36.124464-03:00", "status": "expirado"}, {"code": "ACESSORIOS10", "store": "amazon", "discount": "10% OFF", "min_spend_brl": null, "cap_brl": null, "expiry": "2026-12-12", "eligibility": "acessorios PS5 selecionados; 12.12 so hoje segundo GameBlast", "posted_at": "2026-12-12T19:59:36.124464-03:00", "status": "expirado"}, {"code": "MELIRC", "store": "mercado_livre", "discount": "20% OFF", "min_spend_brl": 119, "cap_brl": 30, "expiry": null, "eligibility": "livros e jogos Switch/PS4/PS5/Xbox selecionados", "posted_at": "2026-12-13T11:11:13+00:00", "status": "ativo"}, {"code": "MELI85", "store": "mercado_livre", "discount": "R$ 40 OFF", "min_spend_brl": 199, "cap_brl": 40, "expiry": null, "eligibility": "so para quem resgatou em 12/12", "posted_at": "2026-12-13T11:11:13+00:00", "status": "ativo"}, {"code": "NATALBR50", "store": "shopee", "discount": "R$ 50 OFF", "min_spend_brl": 249, "cap_brl": 50, "expiry": null, "eligibility": null, "posted_at": "2026-12-13T11:11:13+00:00", "status": "ativo"}, {"code": "ELETRONATAL", "store": "amazon", "discount": "20% OFF", "min_spend_brl": null, "cap_brl": null, "expiry": "2026-12-13T23:59:00-03:00", "eligibility": "eletronicos/eletrodomesticos selecionados, so no app", "posted_at": "2026-12-13T11:11:13+00:00", "status": "ativo"}, {"code": "PRIMENATAL50", "store": "amazon", "discount": "50% OFF", "min_spend_brl": null, "cap_brl": 50, "expiry": null, "eligibility": "exclusivo Prime, clientes/itens selecionados", "posted_at": "2026-12-13T11:11:13+00:00", "status": "ativo"}, {"code": "CONFEREAPROMO", "store": "mercado_livre", "discount": "8% OFF", "min_spend_brl": 199, "cap_brl": 100, "expiry": null, "eligibility": "itens selecionados", "posted_at": "2026-12-13T09:22:00-03:00", "status": "ativo"}, {"code": "VANTAGEMHOJE", "store": "mercado_livre", "discount": "8% OFF", "min_spend_brl": 199, "cap_brl": 100, "expiry": "2026-12-13", "eligibility": "Tecnologia; valido somente em 13/12, enquanto durarem os estoques", "posted_at": "2026-12-13T09:22:00-03:00", "status": "ativo"}];
+
+var STORE_LABEL = { "Amazon":"Amazon", "Shopee":"Shopee", "Mercado Livre":"Mercado Livre",
+                    "amazon":"Amazon", "shopee":"Shopee", "mercado_livre":"Mercado Livre" };
+var STORE_CLASS = { "Amazon":"amazon", "Shopee":"shopee", "Mercado Livre":"ml",
+                    "amazon":"amazon", "shopee":"shopee", "mercado_livre":"ml" };
+
+function norm(s){
+  return (s||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+}
+function esc(s){
+  return (s==null?"":String(s)).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+var brl = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+function money(v){ return brl.format(v); }
+function fmtDate(iso){
+  var d = new Date(iso);
+  return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"America/Sao_Paulo"});
+}
+function fmtDateTime(iso){
+  var d = new Date(iso);
+  return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"America/Sao_Paulo"})
+       + " às " + d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"});
+}
+function fmtDay(iso){ /* "2026-12-12" -> 12/12/2026 */
+  var p = iso.split("-"); return p[2]+"/"+p[1]+"/"+p[0];
+}
+function badge(loja){
+  return '<span class="badge '+(STORE_CLASS[loja]||"")+'">'+esc(STORE_LABEL[loja]||loja)+'</span>';
+}
+
+/* ---------- agrupamento de produtos ---------- */
+var groupsMap = {};
+OFFERS.forEach(function(o){
+  var key = norm(o.produto).replace(/[^a-z0-9]+/g," ").trim();
+  if(!groupsMap[key]) groupsMap[key] = { key:key, nome:o.produto, posts:[] };
+  groupsMap[key].posts.push(o);
+});
+var PRODUCTS = Object.keys(groupsMap).map(function(k){
+  var g = groupsMap[k];
+  g.posts.sort(function(a,b){ return new Date(a.posted_at) - new Date(b.posted_at); });
+  /* nome exibido: o da postagem mais recente */
+  g.nome = g.posts[g.posts.length-1].produto;
+  g.ultimo = g.posts[g.posts.length-1];
+  g.melhor = g.posts.reduce(function(m,p){ return p.preco < m.preco ? p : m; }, g.posts[0]);
+  g.lojas = [];
+  g.posts.forEach(function(p){ if(g.lojas.indexOf(p.loja) === -1) g.lojas.push(p.loja); });
+  return g;
+}).sort(function(a,b){ return new Date(b.ultimo.posted_at) - new Date(a.ultimo.posted_at); });
+
+/* ---------- meta / contadores ---------- */
+var lastUpdate = OFFERS.concat(COUPONS).reduce(function(m,x){
+  return (!m || new Date(x.posted_at) > new Date(m)) ? x.posted_at : m;
+}, null);
+document.getElementById("metaLine").innerHTML =
+  "<span><b>"+PRODUCTS.length+"</b> produtos</span>" +
+  "<span><b>"+OFFERS.length+"</b> postagens de ofertas</span>" +
+  "<span><b>"+COUPONS.length+"</b> cupons</span>" +
+  "<span>Atualizado em <b>"+fmtDateTime(lastUpdate)+"</b></span>";
+document.getElementById("countProdutos").textContent = PRODUCTS.length;
+document.getElementById("countCupons").textContent = COUPONS.length;
+
+/* ---------- toast / copiar ---------- */
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+function copyText(text, label){
+  function done(){ toast("Cupom "+label+" copiado!"); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ toast("Copie o código: "+text); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+}
+
+/* ---------- lista de produtos ---------- */
+var grid = document.getElementById("productGrid");
+var emptyBox = document.getElementById("productEmpty");
+var resultsHead = document.getElementById("resultsHead");
+var searchInput = document.getElementById("searchInput");
+
+function renderProducts(term){
+  var q = norm(term);
+  var list = PRODUCTS.filter(function(g){
+    if(!q) return true;
+    var hay = norm(g.nome);
+    return q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
+  });
+  resultsHead.innerHTML = q
+    ? "<b>"+list.length+"</b> "+(list.length===1?"produto encontrado":"produtos encontrados")+" para “"+esc(term.trim())+"”"
+    : "Todos os produtos já postados, do visto por último ao mais antigo — toque num card para ver o histórico completo.";
+  emptyBox.hidden = list.length > 0;
+  grid.innerHTML = list.map(function(g){
+    var times = g.posts.length > 1
+      ? '<span class="badge times">Postado '+g.posts.length+'x</span>'
+      : '<span class="badge times">Postado 1x</span>';
+    return '<button type="button" class="card" data-key="'+esc(g.key)+'">'
+      + "<h3>"+esc(g.nome)+"</h3>"
+      + '<div class="badges">'+g.lojas.map(badge).join("")+times+"</div>"
+      + '<div class="prices">'
+      +   '<div class="price-block"><small>Melhor valor</small><span class="price best">'+money(g.melhor.preco)+"</span></div>"
+      +   '<div class="price-block"><small>Último preço</small><span class="price last">'+money(g.ultimo.preco)+"</span></div>"
+      + "</div>"
+      + '<div class="seen"><span>Visto por último em '+fmtDate(g.ultimo.posted_at)+'</span><span class="go">Ver histórico →</span></div>'
+      + "</button>";
+  }).join("");
+  Array.prototype.forEach.call(grid.querySelectorAll(".card"), function(card){
+    card.addEventListener("click", function(){ openDetail(card.getAttribute("data-key")); });
+  });
+}
+
+/* sugestões de busca a partir do que existe na base */
+["Monitor","DualSense","Switch OLED","Smart TV","Notebook","Headset"].forEach(function(s){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.textContent = s;
+  b.addEventListener("click", function(){ searchInput.value = s; renderProducts(s); });
+  document.getElementById("chips").appendChild(b);
+});
+document.getElementById("searchForm").addEventListener("submit", function(e){
+  e.preventDefault(); renderProducts(searchInput.value);
+});
+searchInput.addEventListener("input", function(){ renderProducts(searchInput.value); });
+
+/* ---------- detalhe do produto ---------- */
+function chartSVG(g){
+  var posts = g.posts;
+  var W = 720, H = 300, padL = 86, padR = 26, padT = 30, padB = 44;
+  var prices = posts.map(function(p){ return p.preco; });
+  var min = Math.min.apply(null, prices), max = Math.max.apply(null, prices);
+  var span = max - min;
+  var lo = span === 0 ? min * 0.85 : min - span * 0.18;
+  var hi = span === 0 ? max * 1.15 : max + span * 0.18;
+  if(lo < 0) lo = 0;
+  var t0 = new Date(posts[0].posted_at).getTime();
+  var t1 = new Date(posts[posts.length-1].posted_at).getTime();
+  function x(p, i){
+    if(posts.length === 1) return padL + (W - padL - padR) / 2;
+    if(t1 === t0) return padL + (W - padL - padR) * (i / (posts.length - 1));
+    return padL + (W - padL - padR) * ((new Date(p.posted_at).getTime() - t0) / (t1 - t0));
+  }
+  function y(v){ return padT + (H - padT - padB) * (1 - (v - lo) / (hi - lo)); }
+
+  var s = '<svg class="chart" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Gráfico do preço promocional ao longo do tempo">';
+  /* grade + eixo Y */
+  var ticks = 4;
+  for(var i = 0; i <= ticks; i++){
+    var v = lo + (hi - lo) * i / ticks, yy = y(v);
+    s += '<line x1="'+padL+'" y1="'+yy+'" x2="'+(W-padR)+'" y2="'+yy+'" stroke="rgba(168,120,255,.16)" stroke-dasharray="3 5"/>';
+    s += '<text x="'+(padL-10)+'" y="'+(yy+4)+'" text-anchor="end" font-size="13" fill="#8d7bb3" font-family="IBM Plex Mono, monospace">'
+       + esc(money(Math.round(v))) + "</text>";
+  }
+  /* linha */
+  if(posts.length > 1){
+    var pts = posts.map(function(p,i){ return x(p,i).toFixed(1)+","+y(p.preco).toFixed(1); }).join(" ");
+    s += '<polyline points="'+pts+'" fill="none" stroke="#a855f7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  /* pontos + rótulos */
+  posts.forEach(function(p,i){
+    var cx = x(p,i), cy = y(p.preco), isBest = p.preco === min;
+    s += "<title>"+esc(money(p.preco))+" — "+esc(p.loja)+" — "+esc(fmtDateTime(p.posted_at))+"</title>";
+    if(isBest){
+      s += '<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="rgba(46,224,111,.18)"/>';
+    }
+    s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(isBest?7:5.5)+'" fill="'+(isBest?"#2ee06f":"#ff7a1a")+'" stroke="#150b26" stroke-width="2.5"/>';
+    var labelY = cy - 16 < padT - 6 ? cy + 26 : cy - 16;
+    s += '<text x="'+cx+'" y="'+labelY+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+(isBest?"#2ee06f":"#f4efff")+'" font-family="IBM Plex Mono, monospace">'
+       + esc(money(p.preco)) + "</text>";
+    s += '<text x="'+cx+'" y="'+(H-14)+'" text-anchor="middle" font-size="12.5" fill="#8d7bb3">'
+       + esc(fmtDate(p.posted_at)) + "</text>";
+  });
+  s += "</svg>";
+  return s;
+}
+
+function openDetail(key){
+  var g = PRODUCTS.filter(function(p){ return p.key === key; })[0];
+  if(!g) return;
+  var postsDesc = g.posts.slice().reverse();
+  var html = '<button type="button" class="back" id="backBtn">← Voltar para a lista</button>'
+    + "<h2>"+esc(g.nome)+"</h2>"
+    + '<div class="badges">'+g.lojas.map(badge).join("")+"</div>"
+    + '<div class="stats">'
+    +   '<div class="stat"><small>Melhor valor já registrado</small><div class="v green">'+money(g.melhor.preco)+'</div><div class="d">'+fmtDateTime(g.melhor.posted_at)+" · "+esc(g.melhor.loja)+"</div></div>"
+    +   '<div class="stat"><small>Último preço postado</small><div class="v">'+money(g.ultimo.preco)+'</div><div class="d">'+fmtDateTime(g.ultimo.posted_at)+" · "+esc(g.ultimo.loja)+"</div></div>"
+    +   '<div class="stat"><small>Vezes postado</small><div class="v">'+g.posts.length+"x</div><div class=\"d\">"+(g.posts.length===1?"uma postagem no canal":"postagens no canal")+"</div></div>"
+    +   '<div class="stat"><small>Última postagem</small><div class="v" style="font-size:17px;padding-top:3px">'+fmtDate(g.ultimo.posted_at)+'</div><div class="d">'+esc(g.ultimo.loja)+"</div></div>"
+    + "</div>"
+    + '<div class="panel"><h3>Preço promocional ao longo do tempo</h3>'
+    +   '<p class="hint">'+(g.posts.length === 1
+          ? "Este produto foi postado uma única vez até agora — o ponto abaixo é esse registro. Conforme ele voltar ao canal, a linha do histórico vai se formando."
+          : "Cada ponto é uma postagem no canal. O ponto verde é o melhor valor já registrado.")
+    +   "</p>"
+    +   chartSVG(g)
+    + "</div>"
+    + '<div class="panel"><h3>Últimas postagens</h3><p class="hint">Da mais recente para a mais antiga.</p>'
+    + postsDesc.map(function(p){
+        return '<div class="post-row">'
+          + '<span class="post-when">'+fmtDateTime(p.posted_at)+"</span>"
+          + badge(p.loja)
+          + (p.cupom ? '<span class="coupon-used">'+(p.cupom.indexOf(" ") === -1 ? "cupom " : "")+esc(p.cupom)+"</span>" : "")
+          + (p.preco_antigo ? '<span class="old-price">'+money(p.preco_antigo)+"</span>" : "")
+          + (p.preco === g.melhor.preco ? '<span class="best-tag">Melhor valor</span>' : "")
+          + '<span class="post-price'+(p.preco === g.melhor.preco ? " best" : "")+'">'+money(p.preco)+"</span>"
+          + "</div>";
+      }).join("")
+    + "</div>"
+    + '<div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
+    + "<div><strong>Só preços de promoção.</strong> São os valores postados como oferta no Tambadanga Promos, não o preço normal de mercado. Preços e cupons podem ter mudado ou encerrado — confira na loja antes de comprar.</div></div>";
+
+  var dv = document.getElementById("detailView");
+  dv.innerHTML = html;
+  document.getElementById("listView").hidden = true;
+  dv.hidden = false;
+  document.getElementById("backBtn").addEventListener("click", function(){
+    dv.hidden = true;
+    document.getElementById("listView").hidden = false;
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- cupons ---------- */
+var couponList = document.getElementById("couponList");
+var couponEmpty = document.getElementById("couponEmpty");
+var couponHead = document.getElementById("couponHead");
+var couponInput = document.getElementById("couponInput");
+var COUPONS_SORTED = COUPONS.slice().sort(function(a,b){
+  var ea = a.status === "expirado" ? 1 : 0;
+  var eb = b.status === "expirado" ? 1 : 0;
+  if(ea !== eb) return ea - eb; /* ativos primeiro, expirados no fim */
+  return new Date(b.posted_at) - new Date(a.posted_at);
+});
+var todayStr = new Date().toLocaleDateString("en-CA",{timeZone:"America/Sao_Paulo"});
+
+function renderCoupons(term){
+  var q = norm(term);
+  var list = COUPONS_SORTED.filter(function(c){
+    if(!q) return true;
+    var hay = norm((c.code||"") + " " + (STORE_LABEL[c.store]||c.store) + " " + c.store.replace("_"," "));
+    return q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
+  });
+  couponHead.innerHTML = q
+    ? "<b>"+list.length+"</b> "+(list.length===1?"cupom encontrado":"cupons encontrados")+" para “"+esc(term.trim())+"”"
+    : "<b>"+COUPONS.filter(function(c){return c.status!=="expirado";}).length+"</b> cupons ativos · "
+      + "<b>"+COUPONS.filter(function(c){return c.status==="expirado";}).length+"</b> expirados, riscados no fim da lista.";
+  couponEmpty.hidden = list.length > 0;
+  couponList.innerHTML = list.map(function(c){
+    var expiryDay = c.expiry ? c.expiry.slice(0,10) : null;
+    var expired = c.status === "expirado" || (expiryDay && expiryDay < todayStr);
+    var expiresToday = !expired && expiryDay && expiryDay === todayStr;
+    var terms = [];
+    if(c.min_spend_brl != null && c.min_spend_brl > 1) terms.push("em compras acima de <b>"+money(c.min_spend_brl)+"</b>");
+    if(c.cap_brl != null) terms.push("desconto de até <b>"+money(c.cap_brl)+"</b>");
+    if(c.eligibility) terms.push(esc(c.eligibility));
+    var validity = expiryDay
+      ? (expired
+          ? '<span class="exp">Expirado em '+fmtDay(expiryDay)+"</span>"
+          : expiresToday
+            ? '<span class="today">Expira hoje, '+fmtDay(expiryDay)+"</span>"
+            : "<span>Expira em "+fmtDay(expiryDay)+"</span>")
+      : (expired ? '<span class="exp">Cupom expirado</span>' : "<span>Sem validade informada</span>");
+    var codeHtml = c.code
+      ? '<button type="button" class="code-btn" data-code="'+esc(c.code)+'" aria-label="Copiar cupom '+esc(c.code)+(expired ? ' (expirado)' : '')+'">'
+        + esc(c.code)
+        + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>'
+        + "</button>"
+      : '<span class="code-none">Sem código — resgate na página de cupons da loja</span>';
+    return '<div class="coupon'+(expired ? " expired" : "")+'">'
+      + '<div class="coupon-top">'+codeHtml
+      +   '<span class="discount">'+esc(c.discount)+"</span></div>"
+      + '<div class="badges">'+badge(c.store)
+      +   (expired ? '<span class="badge" style="background:#3a2a55;color:#b9a8d9">expirado</span>' : "")
+      + "</div>"
+      + (terms.length ? '<div class="terms">'+terms.join(" · ")+"</div>" : "")
+      + '<div class="validity">'+validity+"<span>Postado em "+fmtDate(c.posted_at)+"</span></div>"
+      + "</div>";
+  }).join("");
+  Array.prototype.forEach.call(couponList.querySelectorAll(".code-btn"), function(btn){
+    btn.addEventListener("click", function(){
+      var code = btn.getAttribute("data-code");
+      copyText(code, code);
+    });
+  });
+}
+
+["Mercado Livre","Shopee","Amazon"].forEach(function(s){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.textContent = s;
+  b.addEventListener("click", function(){ couponInput.value = s; renderCoupons(s); });
+  document.getElementById("couponChips").appendChild(b);
+});
+document.getElementById("couponForm").addEventListener("submit", function(e){
+  e.preventDefault(); renderCoupons(couponInput.value);
+});
+couponInput.addEventListener("input", function(){ renderCoupons(couponInput.value); });
+
+/* ---------- abas ---------- */
+var tabProdutos = document.getElementById("tabProdutos");
+var tabCupons = document.getElementById("tabCupons");
+function selectTab(which){
+  var prod = which === "produtos";
+  tabProdutos.setAttribute("aria-selected", prod ? "true" : "false");
+  tabCupons.setAttribute("aria-selected", prod ? "false" : "true");
+  document.getElementById("viewProdutos").hidden = !prod;
+  document.getElementById("viewCupons").hidden = prod;
+}
+tabProdutos.addEventListener("click", function(){ selectTab("produtos"); });
+tabCupons.addEventListener("click", function(){ selectTab("cupons"); });
+
+renderProducts("");
+renderCoupons("");
+</script>
+</body>
+</html>
