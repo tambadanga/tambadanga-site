@@ -221,7 +221,7 @@
         <button type="button" class="paste-btn" id="paste-btn">Colar</button>
       </div>
       <button type="submit" class="cta" id="generate-btn">Gerar link com desconto</button>
-      <p class="hint" id="form-hint">Vale o link completo da página do produto. Se o link tiver a tag de outro afiliado, ela é trocada pela do Tambadanga.</p>
+      <p class="hint" id="form-hint">Vale link curto (a.co, meli.la, s.shopee…) ou o completo da página do produto. Se tiver a tag de outro afiliado, ela é trocada pela do Tambadanga.</p>
       <p class="error" id="form-error" role="alert"></p>
     </form>
   </div>
@@ -587,7 +587,38 @@ function couponsButton(store){
     (store === "mercado_livre" ? "do Mercado Livre" : store === "shopee" ? "da Shopee" : "da Amazon") + ' ↓</a>';
 }
 
-function handleGenerate(){
+function showConverted(url, store){
+  setTab(store);
+  var converted = convertUrl(url, store);
+  var matches = matchHistory(url);
+  showResult(
+    '<div class="result-card"><div class="result-head">' + checkIcon(false) +
+    '<h2>Link pronto — ' + esc(STORES[store].label) + '</h2></div>' +
+    '<p class="lead">Esse é o seu produto com o link do Tambadanga. Abre a oferta, testa um cupom da loja no checkout e pronto: se comprar, você apoia o canal <b>sem pagar nada a mais</b>.</p>' +
+    '<span class="linkbox" id="converted-link">' + esc(converted) + '</span>' +
+    '<div class="result-actions">' +
+      '<a class="btn-open" href="' + esc(converted) + '" target="_blank" rel="noopener sponsored">Abrir oferta ↗</a>' +
+      '<button type="button" class="btn-copy" id="copy-link-btn">Copiar link</button>' +
+      couponsButton(store) +
+    '</div>' +
+    historyHtml(matches) +
+    '</div>'
+  );
+  $("copy-link-btn").addEventListener("click", function(){
+    copyText(converted, "Link copiado!");
+  });
+}
+function showShortFallback(store){
+  showResult(
+    '<div class="result-card warn"><div class="result-head">' + checkIcon(true) +
+    '<h2>Não consegui expandir esse link curto</h2></div>' +
+    '<p class="lead">Links curtos de ' + esc(STORES[store].label) + ' já carregam a tag de quem gerou. ' +
+    'Abre o link, copia o <b>endereço completo da página do produto</b> e cola aqui de novo que a gente converte na hora. ' +
+    'Enquanto isso, os cupons da loja já estão separados pra você aqui embaixo.</p>' +
+    '<div class="result-actions">' + couponsButton(store) + '</div></div>'
+  );
+}
+async function handleGenerate(){
   var input = $("url-input");
   var err = $("form-error");
   err.classList.remove("show"); err.textContent = "";
@@ -613,39 +644,31 @@ function handleGenerate(){
   }
 
   setTab(det.store);
-  $("coupons-sub").textContent = "Cupons recentes de " + STORES[det.store].label +
-    " que postamos no canal — testa um deles no checkout junto com o seu link. Toque no código para copiar.";
 
   if(det.short){
+    /* Expande o link curto via /api/resolve (Pages Function do próprio site).
+       Fora do tambadanga.pages.dev a função não existe: fallback gracioso. */
+    var onSite = /(^|\.)tambadanga\.pages\.dev$/.test(location.hostname);
+    if(!onSite){ showShortFallback(det.store); return; }
     showResult(
-      '<div class="result-card warn"><div class="result-head">' + checkIcon(true) +
-      '<h2>Esse é um link encurtado</h2></div>' +
-      '<p class="lead">Links curtos de ' + esc(STORES[det.store].label) + ' já carregam a tag de quem gerou, e não dá pra trocar por aqui. ' +
-      'Abre o link, copia o <b>endereço completo da página do produto</b> e cola aqui de novo que a gente converte na hora. ' +
-      'Enquanto isso, os cupons da loja já estão separados pra você aqui embaixo.</p>' +
-      '<div class="result-actions">' + couponsButton(det.store) + '</div></div>'
+      '<div class="result-card"><div class="result-head">' + checkIcon(false) +
+      '<h2>Expandindo link curto…</h2></div>' +
+      '<p class="lead">Abrindo o link de ' + esc(STORES[det.store].label) + ' pra trocar a tag pela do Tambadanga.</p></div>'
     );
+    try {
+      var resp = await fetch("/api/resolve?url=" + encodeURIComponent(url.href));
+      var data = await resp.json();
+      var finalUrl = data && data.final_url ? extractUrl(data.final_url) : null;
+      var fdet = finalUrl ? detectStore(finalUrl) : { store: null, short: true };
+      if(!resp.ok || !finalUrl || !fdet.store || fdet.short) throw new Error("resolve_failed");
+      showConverted(finalUrl, fdet.store);
+    } catch(e){
+      showShortFallback(det.store);
+    }
     return;
   }
 
-  var converted = convertUrl(url, det.store);
-  var matches = matchHistory(url);
-  showResult(
-    '<div class="result-card"><div class="result-head">' + checkIcon(false) +
-    '<h2>Link pronto — ' + esc(STORES[det.store].label) + '</h2></div>' +
-    '<p class="lead">Esse é o seu produto com o link do Tambadanga. Abre a oferta, testa um cupom da loja no checkout e pronto: se comprar, você apoia o canal <b>sem pagar nada a mais</b>.</p>' +
-    '<span class="linkbox" id="converted-link">' + esc(converted) + '</span>' +
-    '<div class="result-actions">' +
-      '<a class="btn-open" href="' + esc(converted) + '" target="_blank" rel="noopener sponsored">Abrir oferta ↗</a>' +
-      '<button type="button" class="btn-copy" id="copy-link-btn">Copiar link</button>' +
-      couponsButton(det.store) +
-    '</div>' +
-    historyHtml(matches) +
-    '</div>'
-  );
-  $("copy-link-btn").addEventListener("click", function(){
-    copyText(converted, "Link copiado!");
-  });
+  showConverted(url, det.store);
 }
 
 /* ---------------- init ---------------- */
