@@ -392,6 +392,9 @@ function convertUrl(url, store){
     keep.forEach(function(p){ out.searchParams.set(p[0], p[1]); });
     out.hash = "";
   }
+  if(store === "shopee"){
+    out.pathname = out.pathname.replace(/^\/opaanlp\/(\d+)\/(\d+)/, "/product/$1/$2");
+  }
   AFFILIATE[store].forEach(function(p){ out.searchParams.set(p[0], p[1]); });
   return out.href;
 }
