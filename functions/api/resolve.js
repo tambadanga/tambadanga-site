@@ -2,7 +2,7 @@
 // seguindo redirects server-side. Allowlist estrita: sem open redirect.
 const ALLOWED = [
   "a.co", "amzn.to", "amzn.com", "amazon.com.br",
-  "meli.la", "mercadolivre.com.br", "mercadolibre.com.br",
+  "meli.la", "mercadolivre.com", "mercadolivre.com.br", "mercadolibre.com.br",
   "s.shopee.com.br", "shope.ee", "shp.ee", "shopee.com.br",
 ];
 const OWN_ORIGIN = "https://tambadanga.pages.dev";
