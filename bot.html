@@ -372,6 +372,8 @@ function extractUrl(raw){
 function detectStore(url){
   var host = url.hostname.toLowerCase().replace(/^www\./,"");
   if(SHORT_HOSTS[host]) return { store: SHORT_HOSTS[host], short: true };
+  if((host === "mercadolivre.com" || host === "mercadolivre.com.br") && /^\/sec\//.test(url.pathname))
+    return { store: "mercado_livre", short: true };
   if(/(^|\.)mercadolivre\.com\.br$/.test(host) || /(^|\.)mercadolibre\./.test(host) ||
      /(^|\.)mercadolivre\./.test(host) || host === "produto.mercadolivre.com.br")
     return { store: "mercado_livre", short: false };
