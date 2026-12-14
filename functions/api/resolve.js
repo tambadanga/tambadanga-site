@@ -58,6 +58,18 @@ export async function onRequestGet({ request }) {
       current = next;
       continue;
     }
+    // meli.la cai no perfil social do afiliado; o produto vai embutido no HTML
+    // como shared_item. Extrai o ID e devolve a URL do anúncio.
+    if (/(^|\.)mercadolivre\.com\.br$/.test(current.hostname) && current.pathname.startsWith("/social/")) {
+      try {
+        const html = (await resp.text()).slice(0, 2000000);
+        const m = html.match(/"shared_item":\{"id":"(MLB\d+)"/);
+        if (m) {
+          return json({ final_url: "https://produto.mercadolivre.com.br/MLB-" + m[1].slice(3), status: resp.status }, 200, corsOrigin);
+        }
+      } catch {}
+      return json({ error: "ml_product_not_found", final_url: current.href }, 502, corsOrigin);
+    }
     // Chegou numa página final (mesmo que 403/503 de anti-bot, a URL expandida vale).
     try { await resp.body?.cancel(); } catch {}
     if (resp.status >= 400 && hop === 0) {
