@@ -3,7 +3,7 @@
 const ALLOWED = [
   "a.co", "amzn.to", "amzn.com", "amazon.com.br",
   "meli.la", "mercadolivre.com.br", "mercadolibre.com.br",
-  "s.shopee.com.br", "shope.ee", "shopee.com.br",
+  "s.shopee.com.br", "shope.ee", "shp.ee", "shopee.com.br",
 ];
 const OWN_ORIGIN = "https://tambadanga.pages.dev";
 
@@ -69,6 +69,21 @@ export async function onRequestGet({ request }) {
         }
       } catch {}
       return json({ error: "ml_product_not_found", final_url: current.href }, 502, corsOrigin);
+    }
+    // br.shp.ee de Shopee Video: expande pra sv.shopee.com.br/share-video,
+    // mas o produto ancorado não vem no HTML — sinaliza pro Promo Bot.
+    if (current.hostname === "sv.shopee.com.br" && current.pathname.startsWith("/share-video/")) {
+      let hint = null;
+      try {
+        const html = (await resp.text()).slice(0, 500000);
+        const pm = html.match(/\/(?:product|opaanlp)\/(\d+)\/(\d+)/);
+        if (pm) {
+          return json({ final_url: "https://shopee.com.br/product/" + pm[1] + "/" + pm[2], status: resp.status }, 200, corsOrigin);
+        }
+        const cm = html.match(/"caption":"([^"]+)"/);
+        if (cm) hint = cm[1];
+      } catch {}
+      return json({ error: "shopee_video", final_url: current.href, hint }, 200, corsOrigin);
     }
     // Chegou numa página final (mesmo que 403/503 de anti-bot, a URL expandida vale).
     try { await resp.body?.cancel(); } catch {}
