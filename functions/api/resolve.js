@@ -68,7 +68,9 @@ export async function onRequestGet({ request }) {
           return json({ final_url: "https://produto.mercadolivre.com.br/MLB-" + m[1].slice(3), status: resp.status }, 200, corsOrigin);
         }
       } catch {}
-      return json({ error: "ml_product_not_found", final_url: current.href }, 502, corsOrigin);
+      // Sem shared_item = lista social (ex.: /sec de cupons): devolve a lista
+      // pro bot trocar matt_word/matt_tool pela tag do Tambadanga.
+      return json({ final_url: current.href, status: resp.status }, 200, corsOrigin);
     }
     // br.shp.ee de Shopee Video: expande pra sv.shopee.com.br/share-video,
     // mas o produto ancorado não vem no HTML — sinaliza pro Promo Bot.
