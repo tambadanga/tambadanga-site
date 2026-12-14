@@ -1,0 +1,69 @@
+// Resolve links curtos de afiliado (a.co, amzn.to, meli.la, s.shopee...)
+// seguindo redirects server-side. Allowlist estrita: sem open redirect.
+const ALLOWED = [
+  "a.co", "amzn.to", "amzn.com", "amazon.com.br",
+  "meli.la", "mercadolivre.com.br", "mercadolibre.com.br",
+  "s.shopee.com.br", "shope.ee", "shopee.com.br",
+];
+const OWN_ORIGIN = "https://tambadanga.pages.dev";
+
+function allowedHost(host) {
+  host = host.toLowerCase();
+  return ALLOWED.some((d) => host === d || host.endsWith("." + d));
+}
+function json(body, status, origin) {
+  const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+  if (origin) headers["Access-Control-Allow-Origin"] = origin;
+  return new Response(JSON.stringify(body), { status, headers });
+}
+
+export async function onRequestGet({ request }) {
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== OWN_ORIGIN && !/^https:\/\/[a-z0-9-]+\.tambadanga\.pages\.dev$/.test(origin)) {
+    return json({ error: "origin_not_allowed" }, 403, null);
+  }
+  const corsOrigin = origin || OWN_ORIGIN;
+  const raw = new URL(request.url).searchParams.get("url");
+  let current;
+  try { current = new URL(raw); } catch { return json({ error: "invalid_url" }, 400, corsOrigin); }
+  if (current.protocol !== "https:" && current.protocol !== "http:") {
+    return json({ error: "invalid_url" }, 400, corsOrigin);
+  }
+  if (!allowedHost(current.hostname)) return json({ error: "host_not_allowed" }, 400, corsOrigin);
+
+  const deadline = Date.now() + 8000;
+  for (let hop = 0; hop < 10; hop++) {
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) return json({ error: "timeout" }, 504, corsOrigin);
+    let resp;
+    try {
+      resp = await fetch(current.href, {
+        method: "GET",
+        redirect: "manual",
+        signal: AbortSignal.timeout(remaining),
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Accept": "text/html,application/xhtml+xml",
+          "Accept-Language": "pt-BR,pt;q=0.9",
+        },
+      });
+    } catch (e) {
+      return json({ error: "fetch_failed", detail: String(e && e.name || e) }, 502, corsOrigin);
+    }
+    const location = resp.headers.get("Location");
+    if (resp.status >= 300 && resp.status < 400 && location) {
+      let next;
+      try { next = new URL(location, current.href); } catch { return json({ error: "bad_redirect" }, 502, corsOrigin); }
+      if (!allowedHost(next.hostname)) return json({ error: "redirect_host_not_allowed", host: next.hostname }, 400, corsOrigin);
+      current = next;
+      continue;
+    }
+    // Chegou numa página final (mesmo que 403/503 de anti-bot, a URL expandida vale).
+    try { await resp.body?.cancel(); } catch {}
+    if (resp.status >= 400 && hop === 0) {
+      return json({ error: "upstream_status", status: resp.status, final_url: current.href }, 502, corsOrigin);
+    }
+    return json({ final_url: current.href, status: resp.status }, 200, corsOrigin);
+  }
+  return json({ error: "too_many_redirects" }, 502, corsOrigin);
+}
