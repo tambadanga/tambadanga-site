@@ -799,7 +799,7 @@ function showConvertedResult(url, store){
     copyText(converted, "Link copiado!");
   });
 }
-function showShortLinkFallback(store, failed){
+function showShortLinkFallback(store, failed, url){
   showResult(
     '<div class="result-card warn"><div class="result-head">' + checkIcon(true) +
     '<h2>' + (failed ? 'Não consegui expandir esse link curto' : 'Esse é um link encurtado') + '</h2></div>' +
@@ -809,7 +809,11 @@ function showShortLinkFallback(store, failed){
       : 'Nesta página não dá pra expandir link curto de ' + esc(STORES[store].label) + '. ' +
         'Abre o link, copia o <b>endereço completo da página do produto</b> e cola aqui de novo que a gente converte na hora. ') +
     'Enquanto isso, os cupons da loja já estão separados pra você aqui embaixo.</p>' +
-    '<div class="result-actions">' + couponsButton(store) + '</div></div>'
+    '<div class="result-actions">' +
+    (url && !isTambadangaPagesDev()
+      ? '<a class="btn-open" href="https://tambadanga.pages.dev/bot?url=' + encodeURIComponent(url.href) + '" target="_blank" rel="noopener">Expandir no site oficial ↗</a>'
+      : '') +
+    couponsButton(store) + '</div></div>'
   );
 }
 function showShopeeVideoFallback(){
@@ -846,7 +850,7 @@ function expandShortLink(url, store){
     pasteBtn.disabled = false;
     btn.textContent = btnLabel;
   }
-  fetch("/api/resolve?url=" + encodeURIComponent(url.href), {
+  fetch("https://tambadanga.pages.dev/api/resolve?url=" + encodeURIComponent(url.href), {
     method: "GET",
     headers: { "Accept": "application/json" },
     signal: controller ? controller.signal : undefined
@@ -865,13 +869,13 @@ function expandShortLink(url, store){
     var finalUrl = (data && data.final_url) ? extractUrl(data.final_url) : null;
     var finalDet = finalUrl ? detectStore(finalUrl) : { store: null, short: false };
     if(!finalUrl || !finalDet.store || finalDet.short){
-      showShortLinkFallback(store, true);
+      showShortLinkFallback(store, true, url);
       return;
     }
     showConvertedResult(finalUrl, finalDet.store);
   }).catch(function(){
     settle();
-    showShortLinkFallback(store, true);
+    showShortLinkFallback(store, true, url);
   });
 }
 
@@ -906,10 +910,10 @@ function handleGenerate(){
     " que postamos no canal — testa um deles no checkout junto com o seu link. Toque no código para copiar.";
 
   if(det.short){
-    if(isTambadangaPagesDev() && typeof fetch === "function"){
+    if(typeof fetch === "function"){
       expandShortLink(url, det.store);
     } else {
-      showShortLinkFallback(det.store, false);
+      showShortLinkFallback(det.store, false, url);
     }
     return;
   }
@@ -918,6 +922,12 @@ function handleGenerate(){
 }
 
 /* ---------------- init ---------------- */
+(function(){
+  try{
+    var q = new URLSearchParams(window.location.search).get("url");
+    if(q){ $("url-input").value = q; setTimeout(handleGenerate, 50); }
+  }catch(e){}
+})();
 $("form").addEventListener("submit", function(e){
   e.preventDefault();
   handleGenerate();
