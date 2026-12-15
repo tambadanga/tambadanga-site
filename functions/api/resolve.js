@@ -18,11 +18,11 @@ function json(body, status, origin) {
 }
 
 export async function onRequestGet({ request }) {
-  const origin = request.headers.get("Origin");
-  if (origin && origin !== OWN_ORIGIN && !/^https:\/\/[a-z0-9-]+\.tambadanga\.pages\.dev$/.test(origin)) {
-    return json({ error: "origin_not_allowed" }, 403, null);
-  }
-  const corsOrigin = origin || OWN_ORIGIN;
+  // CORS aberto de propósito: o Promo Bot também roda fora do pages.dev
+  // (ex.: link muse.ai) e precisa chamar esta API absoluta. Seguro porque
+  // é GET sem credenciais, hosts em allowlist estrita a cada redirect e a
+  // resposta é só a URL final — não é open redirect nem proxy de conteúdo.
+  const corsOrigin = "*";
   const raw = new URL(request.url).searchParams.get("url");
   let current;
   try { current = new URL(raw); } catch { return json({ error: "invalid_url" }, 400, corsOrigin); }
