@@ -116,16 +116,19 @@
   .info svg{flex:0 0 auto;width:20px;height:20px;margin-top:1px;color:var(--orange2)}
   .info strong{color:#fff}
 
-
-  /* ordenação + escopo cupom (2026-12-15) */
-  .sortrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
-  .sortrow label{font-weight:800;font-size:14px;color:var(--muted)}
-  .sortrow select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:rgba(13,7,22,.65);color:var(--ink);font-size:15px;font-weight:700;padding:0 12px;font-family:inherit}
-  .badge.scope{background:rgba(46,224,111,.16);color:var(--green);border:1px solid rgba(46,224,111,.45)}
-  .badge.scope-sel{background:rgba(255,176,32,.14);color:var(--orange2);border:1px solid rgba(255,176,32,.45)}
-  .badge.off{background:var(--green);color:#06280f}
   .results-head{margin:24px 0 12px;color:var(--muted);font-size:14px}
   .results-head b{color:var(--ink)}
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:24px 0 12px}
+  .toolbar .results-head{margin:0;flex:1 1 260px}
+  .sortbox{display:flex;align-items:center;gap:10px;flex:0 1 auto;min-width:0;max-width:100%}
+  .sortbox label{color:var(--muted);font-size:14px;font-weight:800;white-space:nowrap}
+  .sortbox select{
+    min-height:46px;min-width:0;border-radius:12px;border:1.5px solid var(--line);
+    background:rgba(13,7,22,.65);color:var(--ink);font-family:inherit;font-size:14.5px;font-weight:700;
+    padding:0 36px 0 14px;outline:none;cursor:pointer;
+  }
+  .sortbox select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(168,85,247,.25)}
+  @media(max-width:560px){.sortbox{flex:1 1 100%}.sortbox select{flex:1 1 auto}}
 
   /* ---------- product cards ---------- */
   .grid{display:grid;grid-template-columns:1fr;gap:12px}
@@ -146,6 +149,10 @@
   .badge.shopee{background:var(--shopee);color:#fff}
   .badge.ml{background:var(--ml)}
   .badge.times{background:rgba(168,85,247,.2);color:#e9d5ff;text-transform:none;letter-spacing:0;font-size:11.5px}
+  .badge.discount-badge{background:var(--green);color:#06280f}
+  .badge.scope-all{background:var(--green-dim);color:var(--green);border:1px solid rgba(46,224,111,.45);text-transform:none;letter-spacing:0;font-size:11.5px}
+  .badge.scope-sel{background:rgba(255,150,20,.12);color:#fcd9a8;border:1px solid rgba(255,176,32,.45);text-transform:none;letter-spacing:0;font-size:11.5px}
+  .coupon-link-btn{align-self:flex-start}
   .prices{display:flex;gap:18px;flex-wrap:wrap;margin-top:auto}
   .price-block small{display:block;color:var(--faint);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
   .price{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:19px}
@@ -318,8 +325,17 @@
         <div><strong>Só preços de promoção.</strong> Este histórico mostra apenas os valores postados como oferta no Tambadanga Promos. Não é o preço normal do mercado — e os preços podem ter mudado desde a postagem. Confira na loja antes de comprar. Quando o card tem o botão <strong>Ver oferta</strong>, ele abre o produto direto na loja.</div>
       </div>
 
-      <div class="sortrow"><label for="productSort">Ordenar por</label><select id="productSort"><option value="recentes">Mais novos</option><option value="desconto">Maior desconto</option><option value="menor_preco">Menor preço</option></select></div>
-      <p class="results-head" id="resultsHead"></p>
+      <div class="toolbar">
+        <p class="results-head" id="resultsHead"></p>
+        <div class="sortbox">
+          <label for="productSort">Ordenar por</label>
+          <select id="productSort">
+            <option value="novos" selected>Mais novos</option>
+            <option value="desconto">Maior desconto</option>
+            <option value="preco">Menor preço</option>
+          </select>
+        </div>
+      </div>
       <div class="grid" id="productGrid"></div>
       <div class="empty" id="productEmpty" hidden>
         Nenhum produto encontrado com esse termo.<br />Tente só o modelo ou uma palavra-chave, como <b>monitor</b> ou <b>DualSense</b>.
@@ -345,8 +361,17 @@
       <div><strong>Toque no código para copiar.</strong> Cupons podem expirar ou esgotar a qualquer momento, e nem sempre a validade é informada pela loja. Teste no carrinho antes de fechar a compra.</div>
     </div>
 
-    <div class="sortrow"><label for="couponSort">Ordenar por</label><select id="couponSort"><option value="recentes">Mais novos</option><option value="desconto">Maior desconto</option><option value="minimo">Menor valor mínimo pra usar</option></select></div>
-    <p class="results-head" id="couponHead"></p>
+    <div class="toolbar">
+      <p class="results-head" id="couponHead"></p>
+      <div class="sortbox">
+        <label for="couponSort">Ordenar por</label>
+        <select id="couponSort">
+          <option value="novos" selected>Mais novos</option>
+          <option value="desconto">Maior desconto</option>
+          <option value="minimo">Menor valor mínimo pra usar</option>
+        </select>
+      </div>
+    </div>
     <div class="coupon-list" id="couponList"></div>
     <div class="empty" id="couponEmpty" hidden>
       Nenhum cupom encontrado com esse termo.<br />Tente buscar pela loja: <b>Mercado Livre</b>, <b>Shopee</b> ou <b>Amazon</b>.
@@ -355,7 +380,7 @@
 
   <footer>
     Histórico montado a partir das ofertas e cupons postados nos canais do Tambadanga Promos.
-    Os botões “Ver oferta” e os links dos canais podem conter links de afiliado — comprando por eles, você apoia o canal sem pagar nada a mais.<br />
+    Os botões “Ver oferta”, “Ver produtos do cupom” e os links dos canais podem conter links de afiliado — comprando por eles, você apoia o canal sem pagar nada a mais.<br />
     <a href="https://t.me/tambadangapromos" target="_blank" rel="noopener">Telegram</a> ·
     <a href="https://tambadanga.pages.dev/whats" target="_blank" rel="noopener">WhatsApp</a> ·
     <a href="https://tambadanga.pages.dev/bot" target="_blank" rel="noopener">Promo Bot</a> ·
@@ -390,17 +415,24 @@ function esc(s){
 }
 var brl = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
 function money(v){ return brl.format(v); }
+function ts(iso){ /* timestamp p/ ordenação; data ausente/inválida vai pro fim */
+  var t = iso ? new Date(iso).getTime() : NaN;
+  return isNaN(t) ? -Infinity : t;
+}
 function fmtDate(iso){
   var d = new Date(iso);
+  if(isNaN(d.getTime())) return "";
   return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"America/Sao_Paulo"});
 }
 function fmtDateTime(iso){
   var d = new Date(iso);
+  if(isNaN(d.getTime())) return "";
   return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"America/Sao_Paulo"})
        + " às " + d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"});
 }
 function fmtDay(iso){ /* "2026-12-12" -> 12/12/2026 */
-  var p = iso.split("-"); return p[2]+"/"+p[1]+"/"+p[0];
+  var p = String(iso||"").slice(0,10).split("-");
+  return p.length === 3 ? p[2]+"/"+p[1]+"/"+p[0] : "";
 }
 function badge(loja){
   return '<span class="badge '+(STORE_CLASS[loja]||"")+'">'+esc(STORE_LABEL[loja]||loja)+'</span>';
@@ -420,59 +452,6 @@ function offerBtn(o, small){
     + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>';
 }
 
-
-/* ordenação + escopo (2026-12-15): sem dado vai pro fim, nunca chutar */
-function couponScope(c){
-  if(c.scope) return c.scope;
-  var e = String(c.eligibility || "").toLowerCase();
-  if(/todo o site|site todo|toda a loja|loja toda/.test(e)) return "todo_o_site";
-  if(/selecionad|eleg[ií]ve/.test(e)) return "selecionados";
-  return null;
-}
-function couponLink(c){
-  var l = c.coupon_link || c.link || c.url;
-  return (typeof l === "string" && /^https?:\/\//i.test(l.trim())) ? l.trim() : null;
-}
-function couponDiscountScore(c){
-  if(c.cap_brl != null && isFinite(Number(c.cap_brl))) return Number(c.cap_brl);
-  if(c.discount_brl != null && isFinite(Number(c.discount_brl))) return Number(c.discount_brl);
-  var fixed = String(c.discount || "").match(/R\$\s*([\d.,]+)/);
-  if(fixed) return parseFloat(fixed[1].replace(/\./g,"").replace(",","."));
-  if(c.discount_pct != null && isFinite(Number(c.discount_pct))) return Number(c.discount_pct);
-  var pct = String(c.discount || "").match(/([\d.,]+)\s*%/);
-  if(pct) return parseFloat(pct[1].replace(",","."));
-  return null;
-}
-function couponMinSpend(c){
-  if(c.min_spend_brl == null || !isFinite(Number(c.min_spend_brl))) return null;
-  var v = Number(c.min_spend_brl);
-  return v <= 1 ? 0 : v;
-}
-function sortCoupons(list, mode){
-  return list.slice().sort(function(a,b){
-    var ea = a.status === "expirado" ? 1 : 0, eb = b.status === "expirado" ? 1 : 0;
-    if(ea !== eb) return ea - eb;
-    if(mode === "desconto"){
-      var sa = couponDiscountScore(a), sb = couponDiscountScore(b);
-      if(sa == null && sb == null) return 0;
-      if(sa == null) return 1; if(sb == null) return -1;
-      if(sb !== sa) return sb - sa;
-    } else if(mode === "minimo"){
-      var ma = couponMinSpend(a), mb = couponMinSpend(b);
-      if(ma == null && mb == null) return 0;
-      if(ma == null) return 1; if(mb == null) return -1;
-      if(ma !== mb) return ma - mb;
-    }
-    return String(b.posted_at || "").localeCompare(String(a.posted_at || ""));
-  });
-}
-
-function offerDiscount(o){
-  if(o.discount_pct != null && isFinite(Number(o.discount_pct))) return Number(o.discount_pct);
-  var antigo = o.preco_antigo || o.preco_original || o.preco_anterior;
-  if(o.preco > 0 && antigo > o.preco) return Math.round((1 - o.preco/antigo) * 1000) / 10;
-  return null;
-}
 /* ---------- agrupamento de produtos ---------- */
 var groupsMap = {};
 OFFERS.forEach(function(o){
@@ -490,7 +469,6 @@ var PRODUCTS = Object.keys(groupsMap).map(function(k){
   for(var i = g.posts.length - 1; i >= 0; i--){
     if(offerLink(g.posts[i])){ g.linkPost = g.posts[i]; break; }
   }
-  g.desconto = g.posts.reduce(function(m,p){ var d = offerDiscount(p); return (d != null && (m == null || d > m)) ? d : m; }, null);
   g.melhor = g.posts.reduce(function(m,p){ return p.preco < m.preco ? p : m; }, g.posts[0]);
   g.lojas = [];
   g.posts.forEach(function(p){ if(g.lojas.indexOf(p.loja) === -1) g.lojas.push(p.loja); });
@@ -506,7 +484,7 @@ document.getElementById("metaLine").innerHTML =
   "<span><b>"+PRODUCTS.length+"</b> produtos</span>" +
   "<span><b>"+OFFERS.length+"</b> postagens de ofertas</span>" +
   "<span><b>"+COUPONS.length+"</b> cupons</span>" +
-  "<span>Atualizado em <b>"+fmtDateTime(lastUpdate)+"</b></span>";
+  (fmtDateTime(lastUpdate) ? "<span>Atualizado em <b>"+fmtDateTime(lastUpdate)+"</b></span>" : "");
 document.getElementById("countProdutos").textContent = PRODUCTS.length;
 document.getElementById("countCupons").textContent = COUPONS.length;
 
@@ -534,33 +512,61 @@ function copyText(text, label){
   } else fallback();
 }
 
+/* Desconto de uma postagem: discount_pct dos dados, ou calculado de
+   preco/preco_antigo. Sem nenhum dos dois = desconhecido (null). */
+function offerDiscount(o){
+  if(o && typeof o.discount_pct === "number" && isFinite(o.discount_pct)
+     && o.discount_pct > 0 && o.discount_pct < 100) return o.discount_pct;
+  if(o && typeof o.preco === "number" && typeof o.preco_antigo === "number"
+     && o.preco_antigo > o.preco && o.preco > 0)
+    return (1 - o.preco / o.preco_antigo) * 100;
+  return null;
+}
+PRODUCTS.forEach(function(g){
+  g.desconto = null; /* maior desconto já postado deste produto */
+  g.posts.forEach(function(p){
+    var d = offerDiscount(p);
+    if(d != null && (g.desconto == null || d > g.desconto)) g.desconto = d;
+  });
+});
+
 /* ---------- lista de produtos ---------- */
 var grid = document.getElementById("productGrid");
 var emptyBox = document.getElementById("productEmpty");
 var resultsHead = document.getElementById("resultsHead");
 var searchInput = document.getElementById("searchInput");
+var productSort = document.getElementById("productSort");
+
+function sortProducts(list, mode){
+  return list.sort(function(a,b){
+    if(mode === "desconto"){
+      if(a.desconto == null && b.desconto == null) { /* ambos sem desconto: mais novo primeiro */ }
+      else if(a.desconto == null) return 1;  /* sem desconto conhecido vai pro fim */
+      else if(b.desconto == null) return -1;
+      else if(a.desconto !== b.desconto) return b.desconto - a.desconto;
+    } else if(mode === "preco"){
+      if(a.melhor.preco !== b.melhor.preco) return a.melhor.preco - b.melhor.preco;
+    }
+    var ta = ts(a.ultimo.posted_at), tb = ts(b.ultimo.posted_at);
+    return ta === tb ? 0 : tb - ta; /* mais novos primeiro (padrão e desempate) */
+  });
+}
 
 function renderProducts(term){
   var q = norm(term);
-  var list = PRODUCTS.filter(function(g){
+  var mode = productSort.value;
+  var list = sortProducts(PRODUCTS.filter(function(g){
     if(!q) return true;
     var hay = norm(g.nome);
     return q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
-  });
-  var sortMode = (document.getElementById("productSort") || {}).value || "recentes";
-  list = list.slice().sort(function(a,b){
-    if(sortMode === "desconto"){
-      if(a.desconto == null && b.desconto == null) return 0;
-      if(a.desconto == null) return 1; if(b.desconto == null) return -1;
-      if(b.desconto !== a.desconto) return b.desconto - a.desconto;
-    } else if(sortMode === "menor_preco"){
-      if(a.melhor.preco !== b.melhor.preco) return a.melhor.preco - b.melhor.preco;
-    }
-    return new Date(b.ultimo.posted_at) - new Date(a.ultimo.posted_at);
-  });
+  }), mode);
   resultsHead.innerHTML = q
     ? "<b>"+list.length+"</b> "+(list.length===1?"produto encontrado":"produtos encontrados")+" para “"+esc(term.trim())+"”"
-    : "Todos os produtos já postados, do visto por último ao mais antigo — toque num card para ver o histórico completo.";
+    : mode === "desconto"
+      ? "Do <b>maior desconto já postado</b> para o menor — produto sem desconto conhecido fica no fim da lista."
+      : mode === "preco"
+        ? "Do <b>menor melhor valor já registrado</b> para o maior — toque num card para ver o histórico completo."
+        : "Todos os produtos já postados, do visto por último ao mais antigo — toque num card para ver o histórico completo.";
   emptyBox.hidden = list.length > 0;
   grid.innerHTML = list.map(function(g){
     var times = g.posts.length > 1
@@ -568,9 +574,9 @@ function renderProducts(term){
       : '<span class="badge times">Postado 1x</span>';
     return '<article class="card" data-key="'+esc(g.key)+'">'
       + "<h3>"+esc(g.nome)+"</h3>"
-      + '<div class="badges">'+g.lojas.map(badge).join("")+times
-      + (g.desconto != null ? '<span class="badge off">-'+String(g.desconto).replace(".",",")+'% OFF</span>' : "")
-      + "</div>"
+      + '<div class="badges">'+g.lojas.map(badge).join("")
+      +   (g.desconto != null ? '<span class="badge discount-badge">-'+Math.round(g.desconto)+'% OFF</span>' : "")
+      +   times+"</div>"
       + '<div class="prices">'
       +   '<div class="price-block"><small>Melhor valor</small><span class="price best">'+money(g.melhor.preco)+"</span></div>"
       +   '<div class="price-block"><small>Último preço</small><span class="price last">'+money(g.ultimo.preco)+"</span></div>"
@@ -602,7 +608,7 @@ document.getElementById("searchForm").addEventListener("submit", function(e){
   e.preventDefault(); renderProducts(searchInput.value);
 });
 searchInput.addEventListener("input", function(){ renderProducts(searchInput.value); });
-document.getElementById("productSort").addEventListener("change", function(){ renderProducts(searchInput.value); });
+productSort.addEventListener("change", function(){ renderProducts(searchInput.value); });
 
 /* ---------- detalhe do produto ---------- */
 function chartSVG(g){
@@ -709,34 +715,96 @@ var couponList = document.getElementById("couponList");
 var couponEmpty = document.getElementById("couponEmpty");
 var couponHead = document.getElementById("couponHead");
 var couponInput = document.getElementById("couponInput");
-var COUPONS_SORTED = COUPONS.slice().sort(function(a,b){
-  var ea = a.status === "expirado" ? 1 : 0;
-  var eb = b.status === "expirado" ? 1 : 0;
-  if(ea !== eb) return ea - eb; /* ativos primeiro, expirados no fim */
-  return new Date(b.posted_at || 0) - new Date(a.posted_at || 0);
-});
+var couponSort = document.getElementById("couponSort");
 var todayStr = new Date().toLocaleDateString("en-CA",{timeZone:"America/Sao_Paulo"});
+
+function couponExpired(c){
+  var expiryDay = c.expiry ? String(c.expiry).slice(0,10) : null;
+  return c.status === "expirado" || !!(expiryDay && expiryDay < todayStr);
+}
+/* Escopo do cupom: só afirma com scope explícito ou eligibility dizendo
+   claramente todo o site / selecionados / elegíveis. Incerto = sem selo. */
+function couponScope(c){
+  if(c.scope === "todo_o_site") return "todo_o_site";
+  if(c.scope === "selecionados") return "selecionados";
+  var e = norm(c.eligibility);
+  if(e.indexOf("todo o site") !== -1) return "todo_o_site";
+  if(e.indexOf("selecionad") !== -1 || e.indexOf("elegive") !== -1) return "selecionados";
+  return null;
+}
+function scopeBadge(c){
+  var s = couponScope(c);
+  if(s === "todo_o_site") return '<span class="badge scope-all">(todo o site)</span>';
+  if(s === "selecionados") return '<span class="badge scope-sel">produtos selecionados</span>';
+  return "";
+}
+/* Valor do desconto p/ ordenar: teto (cap_brl), senão valor fixo
+   (discount_brl), senão o % do desconto. Sem dado = null (vai pro fim). */
+function couponDiscountValue(c){
+  if(typeof c.cap_brl === "number" && isFinite(c.cap_brl)) return c.cap_brl;
+  if(typeof c.discount_brl === "number" && isFinite(c.discount_brl)) return c.discount_brl;
+  if(typeof c.discount_pct === "number" && isFinite(c.discount_pct)) return c.discount_pct;
+  var m = String(c.discount||"").match(/(\d+(?:[.,]\d+)?)\s*%/);
+  if(m) return parseFloat(m[1].replace(",","."));
+  m = String(c.discount||"").match(/R\$\s*([\d.]+(?:,\d+)?)/);
+  if(m) return parseFloat(m[1].replace(/\./g,"").replace(",","."));
+  return null;
+}
+/* Valor mínimo p/ usar: <= 1 = sem mínimo (primeiro); null = desconhecido (fim). */
+function couponMinSpend(c){
+  if(typeof c.min_spend_brl !== "number" || !isFinite(c.min_spend_brl)) return null;
+  return c.min_spend_brl <= 1 ? 0 : c.min_spend_brl;
+}
+function sortCoupons(list, mode){
+  return list.sort(function(a,b){
+    var ea = couponExpired(a) ? 1 : 0, eb = couponExpired(b) ? 1 : 0;
+    if(ea !== eb) return ea - eb; /* ativos sempre antes dos expirados */
+    if(mode === "desconto"){
+      var va = couponDiscountValue(a), vb = couponDiscountValue(b);
+      if(va == null && vb == null) { /* ambos sem dado: cai pro desempate */ }
+      else if(va == null) return 1;
+      else if(vb == null) return -1;
+      else if(va !== vb) return vb - va;
+      var pa = typeof a.discount_pct === "number" ? a.discount_pct : -1;
+      var pb = typeof b.discount_pct === "number" ? b.discount_pct : -1;
+      if(pa !== pb) return pb - pa;
+    } else if(mode === "minimo"){
+      var ma = couponMinSpend(a), mb = couponMinSpend(b);
+      if(ma == null && mb == null) { /* ambos sem dado: cai pro desempate */ }
+      else if(ma == null) return 1;
+      else if(mb == null) return -1;
+      else if(ma !== mb) return ma - mb;
+      var da = couponDiscountValue(a), db = couponDiscountValue(b);
+      if(da != null && db != null && da !== db) return db - da;
+    }
+    var ta = ts(a.posted_at), tb = ts(b.posted_at);
+    return ta === tb ? 0 : tb - ta; /* mais novos primeiro (padrão e desempate) */
+  });
+}
 
 function renderCoupons(term){
   var q = norm(term);
-  var list = sortCoupons(COUPONS, (document.getElementById("couponSort") || {}).value || "recentes").filter(function(c){
+  var list = sortCoupons(COUPONS.filter(function(c){
     if(!q) return true;
     var hay = norm((c.code||"") + " " + (STORE_LABEL[c.store]||c.store) + " " + c.store.replace("_"," "));
     return q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
-  });
+  }), couponSort.value);
   couponHead.innerHTML = q
     ? "<b>"+list.length+"</b> "+(list.length===1?"cupom encontrado":"cupons encontrados")+" para “"+esc(term.trim())+"”"
-    : "<b>"+COUPONS.filter(function(c){return c.status!=="expirado";}).length+"</b> cupons ativos · "
-      + "<b>"+COUPONS.filter(function(c){return c.status==="expirado";}).length+"</b> expirados, riscados no fim da lista.";
+    : "<b>"+COUPONS.filter(function(c){return !couponExpired(c);}).length+"</b> cupons ativos · "
+      + "<b>"+COUPONS.filter(function(c){return couponExpired(c);}).length+"</b> expirados, riscados no fim da lista.";
   couponEmpty.hidden = list.length > 0;
   couponList.innerHTML = list.map(function(c){
-    var expiryDay = c.expiry ? c.expiry.slice(0,10) : null;
-    var expired = c.status === "expirado" || (expiryDay && expiryDay < todayStr);
+    var expiryDay = c.expiry ? String(c.expiry).slice(0,10) : null;
+    var expired = couponExpired(c);
     var expiresToday = !expired && expiryDay && expiryDay === todayStr;
     var terms = [];
     if(c.min_spend_brl != null && c.min_spend_brl > 1) terms.push("em compras acima de <b>"+money(c.min_spend_brl)+"</b>");
     if(c.cap_brl != null) terms.push("desconto de até <b>"+money(c.cap_brl)+"</b>");
-    if(c.eligibility) terms.push(esc(c.eligibility));
+    /* eligibility genérica que só repete o selo de escopo não entra de novo */
+    var genericElig = ["produtos selecionados","itens selecionados","produtos elegiveis","itens elegiveis","todo o site"];
+    if(c.eligibility && !(scopeBadge(c) && genericElig.indexOf(norm(c.eligibility)) !== -1))
+      terms.push(esc(c.eligibility));
     var validity = expiryDay
       ? (expired
           ? '<span class="exp">Expirado em '+fmtDay(expiryDay)+"</span>"
@@ -753,13 +821,14 @@ function renderCoupons(term){
     return '<div class="coupon'+(expired ? " expired" : "")+'">'
       + '<div class="coupon-top">'+codeHtml
       +   '<span class="discount">'+esc(c.discount)+"</span></div>"
-      + '<div class="badges">'+badge(c.store)
-      +   (couponScope(c) === "todo_o_site" ? '<span class="badge scope">(todo o site)</span>'
-           : couponScope(c) === "selecionados" ? '<span class="badge scope-sel">produtos selecionados</span>' : "")
+      + '<div class="badges">'+badge(c.store)+scopeBadge(c)
       +   (expired ? '<span class="badge" style="background:#3a2a55;color:#b9a8d9">expirado</span>' : "")
       + "</div>"
-      + (!expired && couponLink(c) ? '<a class="offer-btn small" href="'+esc(couponLink(c))+'" target="_blank" rel="noopener sponsored">Ver produtos do cupom</a>' : "")
       + (terms.length ? '<div class="terms">'+terms.join(" · ")+"</div>" : "")
+      + (!expired && typeof c.coupon_link === "string" && /^https?:\/\//i.test(c.coupon_link.trim())
+          ? '<a class="offer-btn small coupon-link-btn" href="'+esc(c.coupon_link.trim())+'" target="_blank" rel="noopener sponsored">Ver produtos do cupom'
+            + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>'
+          : "")
       + '<div class="validity">'+validity+(c.posted_at ? "<span>Postado em "+fmtDate(c.posted_at)+"</span>" : "")+"</div>"
       + "</div>";
   }).join("");
@@ -781,7 +850,7 @@ document.getElementById("couponForm").addEventListener("submit", function(e){
   e.preventDefault(); renderCoupons(couponInput.value);
 });
 couponInput.addEventListener("input", function(){ renderCoupons(couponInput.value); });
-document.getElementById("couponSort").addEventListener("change", function(){ renderCoupons(couponInput.value); });
+couponSort.addEventListener("change", function(){ renderCoupons(couponInput.value); });
 
 /* ---------- abas ---------- */
 var tabProdutos = document.getElementById("tabProdutos");
