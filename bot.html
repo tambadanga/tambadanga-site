@@ -120,6 +120,23 @@
   }
   .btn-copy:active,.btn-coupons:active,.btn-open:active{transform:translateY(1px)}
 
+  /* suggested coupons inside the result */
+  .suggest{margin-top:26px}
+  .suggest h3{margin:0 0 4px;font-size:19px;font-weight:900}
+  .suggest .ssub{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.5}
+  .suggest-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:680px){.suggest-grid{grid-template-columns:1fr 1fr}}
+  .suggest-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(21,11,38,.55);display:flex;flex-direction:column;gap:10px}
+  .suggest-card .discount{font-size:21px}
+  .suggest-card .cond{margin:0;padding:0;list-style:none;color:var(--muted);font-size:13.5px;line-height:1.55}
+  .suggest-card .cond li::before{content:"• ";color:var(--purple)}
+  .suggest-tip{margin:auto 0 0;padding:11px 13px;border-radius:12px;font-size:14px;line-height:1.55;border:1px solid var(--line2);background:rgba(168,85,247,.12);color:#e9d5ff}
+  .suggest-tip b{color:var(--text)}
+  .suggest-tip.ready{border-color:rgba(46,224,111,.5);background:rgba(46,224,111,.12);color:#c9f7d9}
+  .suggest-tip.near{border-color:rgba(255,122,26,.55);background:rgba(255,122,26,.13);color:#ffe3cc}
+  .suggest-note{margin:14px 0 0;color:var(--faint);font-size:13px;line-height:1.55}
+  .suggest-empty{padding:20px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:16px;line-height:1.6}
+
   /* history matches */
   .history{margin-top:26px}
   .history h3{margin:0 0 4px;font-size:19px;font-weight:900}
@@ -301,7 +318,7 @@ var STORES = {
   amazon:        { label: "Amazon",        short: "Amazon" }
 };
 var AFFILIATE = {
-  mercado_livre: [["matt_word","tambadanga-site"],["matt_tool","91728363"]],
+  mercado_livre: [["matt_word","tambadangasite"],["matt_tool","91728363"]],
   shopee: [["utm_source","an_18302810855"],["utm_medium","affiliates"],["utm_content","site"],["mmp_pid","an_18302810855"]],
   amazon: [["tag","tambadangapro-20"]]
 };
@@ -535,6 +552,138 @@ function couponConditions(c){
     parts.push(String(c.eligibility).charAt(0).toUpperCase() + String(c.eligibility).slice(1));
   return parts;
 }
+function bindCodeButtons(root){
+  Array.prototype.forEach.call(root.querySelectorAll(".code-btn"), function(btn){
+    btn.addEventListener("click", function(){
+      copyText(btn.getAttribute("data-code"), "Cupom " + btn.getAttribute("data-code") + " copiado!");
+      btn.classList.add("copied");
+      var lbl = btn.querySelector(".copy-lbl span");
+      if(lbl) lbl.textContent = "Copiado ✓";
+      setTimeout(function(){
+        btn.classList.remove("copied");
+        if(lbl) lbl.textContent = "Copiar";
+      }, 2200);
+    });
+  });
+}
+function fmtExpiry(iso){
+  if(!iso) return "";
+  var m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(m) return m[3] + "/" + m[2] + "/" + m[1];
+  return fmtDate(iso);
+}
+/* Cupons sugeridos no resultado: só ATIVOS da loja do link, com código.
+   Relevância: primeiro os sem compra mínima (ou com limiar já atingido
+   pelo menor preço já postado), por maior desconto/teto e mais recentes;
+   junto vão os de limiar ainda não atingido, mais próximos primeiro,
+   pra dica "faltam +R$X" aparecer. Máximo 6 (até 3 de cada grupo,
+   completando com o outro grupo se um tiver menos). */
+function couponThreshold(c){
+  var v = Number(c.min_spend_brl);
+  return (c.min_spend_brl != null && isFinite(v) && v > 1) ? v : null;
+}
+function couponPotential(c, refPrice){
+  if(c.cap_brl != null && isFinite(Number(c.cap_brl))) return Number(c.cap_brl);
+  var fixed = String(c.discount || "").match(/R\$\s*([\d.,]+)/);
+  if(fixed) return parseFloat(fixed[1].replace(/\./g, "").replace(",", "."));
+  var pct = String(c.discount || "").match(/([\d.,]+)\s*%/);
+  if(pct){
+    var p = parseFloat(pct[1].replace(",", "."));
+    return refPrice != null ? (p / 100) * refPrice : p;
+  }
+  return 0;
+}
+function suggestedCoupons(store, refPrice){
+  var active = (COUPONS[store] || []).filter(function(c){
+    return c.status === "ativo" && c.code;
+  });
+  function byPotential(a, b){
+    var pa = couponPotential(a, refPrice), pb = couponPotential(b, refPrice);
+    if(pb !== pa) return pb - pa;
+    return String(b.posted_at || "").localeCompare(String(a.posted_at || ""));
+  }
+  var ready = active.filter(function(c){
+    var t = couponThreshold(c);
+    return t == null || (refPrice != null && refPrice >= t);
+  }).sort(byPotential);
+  var threshold = active.filter(function(c){
+    var t = couponThreshold(c);
+    return t != null && !(refPrice != null && refPrice >= t);
+  }).sort(function(a, b){
+    if(refPrice != null){
+      var gapA = couponThreshold(a) - refPrice, gapB = couponThreshold(b) - refPrice;
+      if(gapA !== gapB) return gapA - gapB;
+    } else {
+      /* sem preço de referência: melhor desconto por real de limiar */
+      var ratioA = couponPotential(a, refPrice) / couponThreshold(a);
+      var ratioB = couponPotential(b, refPrice) / couponThreshold(b);
+      if(ratioB !== ratioA) return ratioB - ratioA;
+    }
+    return byPotential(a, b);
+  });
+  var pickedReady = ready.slice(0, 3);
+  var pickedThreshold = threshold.slice(0, 3);
+  var picked = pickedReady.concat(pickedThreshold);
+  if(picked.length < 6){
+    picked = pickedReady.concat(ready.slice(3, 3 + (6 - picked.length))).concat(pickedThreshold);
+  }
+  if(picked.length < 6){
+    picked = picked.concat(threshold.slice(3, 3 + (6 - picked.length)));
+  }
+  return picked.slice(0, 6);
+}
+function couponTipHtml(c, refPrice){
+  var t = couponThreshold(c);
+  var capTxt = c.cap_brl != null ? ", até " + brl(c.cap_brl) : "";
+  if(t == null){
+    return { cls: "ready",
+      html: "Sem compra mínima registrada — testa o <b>" + esc(c.code) + "</b> direto no checkout." };
+  }
+  var generic = "Comprando a partir de <b>" + esc(brl(t)) + "</b> você usa o <b>" + esc(c.code) +
+    "</b> (" + esc(c.discount) + esc(capTxt) + ").";
+  if(refPrice == null) return { cls: "", html: generic };
+  if(refPrice >= t){
+    return { cls: "ready",
+      html: "Pelo menor preço que já postamos (<b>" + esc(brl(refPrice)) +
+        "</b>), esse cupom já entraria — testa no checkout. " + generic };
+  }
+  return { cls: "near",
+    html: "Faltam <b>+" + esc(brl(t - refPrice)) + "</b> pra liberar o <b>" + esc(c.code) +
+      "</b> — conta baseada no menor preço que já postamos (<b>" + esc(brl(refPrice)) +
+      "</b>), não no preço atual. " + generic };
+}
+function suggestedCouponsHtml(store, matches){
+  var refPrice = (matches && matches.length && isFinite(Number(matches[0].min)) && Number(matches[0].min) > 0)
+    ? Number(matches[0].min) : null;
+  var list = suggestedCoupons(store, refPrice);
+  var head = '<div class="suggest"><h3>Cupons pra testar nessa loja 🎟️</h3>' +
+    '<p class="ssub">Cupons ativos de ' + esc(STORES[store].label) +
+    ' que postamos no canal, do mais promissor pro seu link em diante. Toque no código pra copiar e testa no checkout — um de cada vez.</p>';
+  if(!list.length){
+    return head + '<div class="suggest-empty">Nenhum cupom ativo de ' + esc(STORES[store].label) +
+      ' com código no canal agora. Segue o Tambadanga no Telegram ou no WhatsApp que cupom novo sai lá primeiro.</div></div>';
+  }
+  var cards = list.map(function(c){
+    var cond = couponConditions(c);
+    if(c.expiry) cond.push("Validade registrada: " + fmtExpiry(c.expiry));
+    var condHtml = cond.length
+      ? '<ul class="cond">' + cond.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>"
+      : "";
+    var tip = couponTipHtml(c, refPrice);
+    return '<article class="suggest-card">' +
+      '<div class="discount">' + esc(c.discount) +
+        '<small>' + esc(STORES[store].label) + ' · postado em ' + fmtDateShort(c.posted_at) + '</small></div>' +
+      '<button type="button" class="code-btn" data-code="' + esc(c.code) + '" aria-label="Copiar cupom ' + esc(c.code) + '">' +
+        '<span class="code">' + esc(c.code) + '</span>' +
+        '<span class="copy-lbl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar</span></span>' +
+      '</button>' +
+      condHtml +
+      '<p class="suggest-tip' + (tip.cls ? " " + tip.cls : "") + '">' + tip.html + '</p>' +
+    '</article>';
+  }).join("");
+  return head + '<div class="suggest-grid">' + cards + '</div>' +
+    '<p class="suggest-note">Validade não confirmada no checkout: o cupom pode ter esgotado, ter limite de usos ou valer só pra itens selecionados, e as condições podem variar. Se um não entrar, testa o próximo da lista.</p></div>';
+}
 function renderTabs(){
   var tabs = $("coupon-tabs");
   tabs.innerHTML = Object.keys(STORES).map(function(key){
@@ -588,18 +737,7 @@ function renderCoupons(){
       '<p class="posted">Postado no canal em ' + fmtDateShort(c.posted_at) + '</p>' +
     '</article>';
   }).join("");
-  Array.prototype.forEach.call(grid.querySelectorAll(".code-btn"), function(btn){
-    btn.addEventListener("click", function(){
-      copyText(btn.getAttribute("data-code"), "Cupom " + btn.getAttribute("data-code") + " copiado!");
-      btn.classList.add("copied");
-      var lbl = btn.querySelector(".copy-lbl span");
-      if(lbl) lbl.textContent = "Copiado ✓";
-      setTimeout(function(){
-        btn.classList.remove("copied");
-        if(lbl) lbl.textContent = "Copiar";
-      }, 2200);
-    });
-  });
+  bindCodeButtons(grid);
 }
 function setTab(store){
   if(!STORES[store]) return;
@@ -652,9 +790,11 @@ function showConvertedResult(url, store){
       '<button type="button" class="btn-copy" id="copy-link-btn">Copiar link</button>' +
       couponsButton(store) +
     '</div>' +
+    suggestedCouponsHtml(store, matches) +
     historyHtml(matches) +
     '</div>'
   );
+  bindCodeButtons($("result"));
   $("copy-link-btn").addEventListener("click", function(){
     copyText(converted, "Link copiado!");
   });
